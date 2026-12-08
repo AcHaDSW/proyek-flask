@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stage 7 - Quiz</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/quiz.css') }}" />
+    <style>
+        /* ===============================
+        🌟 DROP CAP HURUF PERTAMA (SEMUA LAYAR)
+      ================================ */
+        
+        .cerita::first-letter {
+            font-size: 62px !important;
+            font-weight: 700;
+            color: #f5a623;
+            float: left;
+            line-height: 0.8;
+            margin-right: 10px;
+            margin-top: 4px;
+        }
+        /* ===============================
+        🌟 RESPONSIVE MOBILE FIX
+      ================================ */
+        
+        @media (max-width: 768px) {
+            body {
+                text-align: center;
+                overflow-x: hidden;
+            }
+            /* Tombol Back */
+            .back {
+                position: absolute !important;
+                width: 48px;
+                height: 48px;
+                top: 12px;
+                left: 12px;
+                margin: 0 !important;
+                z-index: 12000;
+            }
+            .gambar_back {
+                width: 28px;
+                height: 28px;
+                top: 10px;
+                left: 10px;
+            }
+            /* Judul atas */
+            .kotak_materi_diatas {
+                width: 50%;
+                height: 60px;
+                margin-top: 20px;
+                border-radius: 40px;
+                font-size: 18px;
+            }
+            .tulisan_materi_diatas {
+                font-size: 22px;
+            }
+            /* Cerita container */
+            .container-cerita {
+                width: 90%;
+                height: auto;
+                min-height: 400px;
+                top: 130px;
+                padding: 25px 20px;
+            }
+            .cerita {
+                font-size: 20px !important;
+                line-height: 1.6;
+                text-align: justify;
+            }
+            /* Huruf pertama besar */
+            .cerita::first-letter {
+                font-size: 52px !important;
+                line-height: 0.85;
+                margin-right: 8px;
+                margin-top: 2px;
+            }
+            #soal_lanjut {
+                position: relative;
+                margin-top: 25px;
+                font-size: 20px !important;
+                width: 80%;
+            }
+            /* Quiz container */
+            .quiz-container {
+                width: 90%;
+                padding: 25px;
+                top: 150px;
+            }
+            .question {
+                font-size: 20px;
+            }
+            .options button {
+                width: 100%;
+                font-size: 18px;
+                padding: 12px;
+            }
+            .next-btn {
+                width: 60%;
+                font-size: 18px;
+                padding: 10px;
+            }
+            .result {
+                font-size: 18px;
+            }
+            .result-box {
+                font-size: 18px;
+                padding: 15px;
+            }
+            .materi-btn {
+                font-size: 18px;
+                padding: 10px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <a href="{{ url_for('quiz') }}">
+        <div class="back">
+            <img src="/static/Image/back.png" alt="gambar kembali" class="gambar_back" />
+        </div>
+    </a>
+
+    <div class="kotak_materi_diatas">
+        <div class="tulisan_materi_diatas">Stage 7 - Quiz</div>
+    </div>
+
+    <div class="quiz-container" style="display: none">
+        <div id="quiz">
+            <div class="question" id="question"></div>
+            <div class="options" id="options"></div>
+            <button class="next-btn" id="nextBtn">Next</button>
+        </div>
+        <div class="result" id="result"></div>
+    </div>
+
+    <div class="container-cerita">
+        <div class="cerita-scroll">
+            <p class="cerita">
+                Perjalananmu berlanjut ke wilayah pesisir Kalimantan Selatan tempat pertemuan air sungai dan air laut, yaitu hutan Mangrove 🌊. Pemandu lokal menunjuk deretan pepohonan berakar kokoh yang tumbuh di atas lumpur pantai. “Di sini tumbuh pohon Bakau, Api-Api,
+                Pedada, Tancang, Nipah, dan Rambai Padi, Nak!” jelasnya ramah 🌿.<br /><br /> “Lihat akar-akar mereka yang rapat dan kuat,” lanjut sang pemandu. “Akar pohon Bakau dan Api-Api berfungsi menahan ombak besar supaya daratan
+                tidak terkikis air laut, sekaligus menjadi tempat berlindung anak-anak ikan.”<br /><br /> Tiba-tiba, kamu melihat seekor monyet berhidung panjang dan berbulu cokelat kemerahan sedang melompat di dahan pohon Rambai Padi 🐒. “Wah, itu Bekantan!
+                Maskot kebanggaan Kalimantan Selatan yang jago berenang!” serumu gembira.<br /><br /> Di atas lumpur yang surut, tampak Ikan Gelodok melompat-lompat lincah seperti berjalan di darat, ditemani Kepiting Bakau yang Capitnya besar 🦀. Sementara
+                di perairan muara yang dalam hidup Buaya Muara yang gagah.<br /><br /> Saat mendongak ke langit, kamu melihat Elang Bondol berbulu putih cokelat terbang gagah, serta Burung Kingfisher berwarna biru cerah yang bertengger di dahan Nipah
+                mengincar ikan kecil 🦅.<br /><br /> Kamu tersenyum kagum melihat ramainya penghuni hutan Mangrove 😍. Pemandu tertawa hangat, “Hutan Mangrove adalah benteng pelindung pantai sekaligus rumah bagi banyak satwa unik, Nak. Yuk, taklukkan
+                tantangan tahap ketujuh ini!” ✨
+            </p>
+        </div>
+        <button id="soal_lanjut" onclick="soal_lanjut()">Lanjut</button>
+    </div>
+
+    <script>
+        // ==============================
+        // DATA PERTANYAAN QUIZ (100% DARI LIST MATERI MANGROVE)
+        // ==============================
+        const quizData = [{
+            question: "Manakah di bawah ini yang merupakan deretan flora (tumbuhan) di ekosistem Mangrove?",
+            options: [
+                "Api-Api, Bakau, Pedada, Tancang, Nipah, dan Rambai Padi",
+                "Purun Tikus, Pohon Galam, Teratai Rawa, dan Eceng Gondok",
+                "Jelutung Rawa, Belangeran, Ramin, Punak, dan Meranti",
+                "Kayu Apu, Kiambang, Bambu Air, Genjer, dan Azolla",
+            ],
+            answer: "Api-Api, Bakau, Pedada, Tancang, Nipah, dan Rambai Padi",
+        }, {
+            question: "Apa manfaat utama akar pohon Bakau dan Api-Api yang rapat di wilayah pesisir?",
+            options: [
+                "Menahan ombak besar agar daratan tidak terkikis air laut",
+                "Mengubah air laut yang asin menjadi air tawar yang manis",
+                "Mengusir semua ikan agar menjauh dari pinggir pantai",
+                "Membuat gelombang laut menjadi semakin tinggi dan besar",
+            ],
+            answer: "Menahan ombak besar agar daratan tidak terkikis air laut",
+        }, {
+            question: "Satwa primata berhidung panjang yang menjadi maskot Kalimantan Selatan dan hidup di hutan Mangrove adalah...",
+            options: [
+                "Bekantan",
+                "Orangutan",
+                "Lutung Merah",
+                "Beruang Madu",
+            ],
+            answer: "Bekantan",
+        }, {
+            question: "Fauna unik di hutan Mangrove yang bisa melompat dan bergerak lincah di atas lumpur pantai adalah...",
+            options: [
+                "Ikan Gelodok",
+                "Ikan Papuyu",
+                "Ikan Sepat Rawa",
+                "Ikan Mas",
+            ],
+            answer: "Ikan Gelodok",
+        }, {
+            question: "Hewan bercapit besar yang hidup di sela-sela akar lumpur ekosistem Mangrove adalah...",
+            options: [
+                "Kepiting Bakau",
+                "Keong Mas",
+                "Katak Sawah",
+                "Musang Air",
+            ],
+            answer: "Kepiting Bakau",
+        }, {
+            question: "Jenis buaya yang hidup di kawasan pertemuan sungai dan laut pada ekosistem Mangrove adalah...",
+            options: [
+                "Buaya Muara",
+                "Buaya Sinyulong",
+                "Biawak Air",
+                "Macan Dahan",
+            ],
+            answer: "Buaya Muara",
+        }, {
+            question: "Dua jenis burung yang sering terlihat terbang dan bertengger di hutan Mangrove adalah...",
+            options: [
+                "Elang Bondol dan Burung Kingfisher",
+                "Burung Belibis dan Burung Kuntul",
+                "Burung Merpati dan Burung Pipit",
+                "Burung Hantu dan Burung Gagak",
+            ],
+            answer: "Elang Bondol dan Burung Kingfisher",
+        }, {
+            question: "Di manakah letak tumbuh ekosistem hutan Mangrove berdasarkan cerita?",
+            options: [
+                "Di wilayah pesisir tempat pertemuan air sungai dan air laut",
+                "Di puncak gunung tinggi yang dingin dan bersalju",
+                "Di tengah padang pasir kering yang jarang turun hujan",
+                "Di dalam kolam buatan di halaman belakang rumah",
+            ],
+            answer: "Di wilayah pesisir tempat pertemuan air sungai dan air laut",
+        }, ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let startTime; // Variabel waktu mulai
+
+        const questionEl = document.getElementById("question");
+        const optionsEl = document.getElementById("options");
+        const nextBtn = document.getElementById("nextBtn");
+        const resultEl = document.getElementById("result");
+
+        // Fungsi pengacak array (untuk soal maupun pilihan jawaban)
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        function loadQuestion() {
+            const current = quizData[currentQuestion];
+            questionEl.textContent = current.question;
+            optionsEl.innerHTML = "";
+            nextBtn.style.display = "none";
+
+            // Acak urutan pilihan jawaban setiap kali soal dimuat
+            const shuffledOptions = [...current.options];
+            shuffleArray(shuffledOptions);
+
+            shuffledOptions.forEach((opt) => {
+                const btn = document.createElement("button");
+                btn.textContent = opt;
+                btn.onclick = () => checkAnswer(btn, opt);
+                optionsEl.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(btn, selected) {
+            const correct = quizData[currentQuestion].answer;
+            const buttons = optionsEl.querySelectorAll("button");
+            buttons.forEach((b) => (b.disabled = true));
+            if (selected === correct) {
+                btn.classList.add("correct");
+                score++;
+            } else {
+                btn.classList.add("wrong");
+                buttons.forEach((b) => {
+                    if (b.textContent === correct) b.classList.add("correct");
+                });
+            }
+            nextBtn.style.display = "inline-block";
+        }
+
+        nextBtn.addEventListener("click", () => {
+            currentQuestion++;
+            if (currentQuestion < quizData.length) {
+                loadQuestion();
+            } else {
+                finishQuiz();
+            }
+        });
+
+        function finishQuiz() {
+            document.getElementById("quiz").style.display = "none";
+
+            // 1. Hitung durasi waktu pengerjaan
+            const endTime = new Date();
+            const durasiDetik = Math.floor((endTime - startTime) / 1000);
+
+            const minCorrect = Math.ceil(quizData.length / 2);
+
+            // 2. Kirim ke database (Stage 7)
+            fetch("/api/submit_quiz", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({
+                        game_name: "quiz",
+                        stage: 7,
+                        score: score,
+                        total_soal: quizData.length,
+                        time_taken: durasiDetik,
+                    }),
+                })
+                .then((response) => response.json())
+                .then((data) => {
+                    resultEl.innerHTML = `<strong>Kamu menjawab ${score}/${quizData.length} dengan benar!</strong><br>
+                                  <small>Waktu pengerjaan: ${durasiDetik} detik</small><br><br>`;
+
+                    if (data.passed) {
+                        resultEl.innerHTML += `
+                <div class="result-box success">
+                    🎉 Selamat! Kamu berhasil menjawab minimal ${minCorrect} soal dengan benar.<br>
+                    Stage berikutnya telah terbuka!
+                </div>`;
+                        setTimeout(() => {
+                            window.location.href = "{{ url_for('quiz') }}";
+                        }, 3500);
+                    } else {
+                        resultEl.innerHTML += `
+                <div class="result-box fail">
+                    😢 Kamu hanya menjawab ${score} dari ${quizData.length} dengan benar.<br>
+                    <p>Pelajari kembali materinya sebelum mencoba lagi.</p>
+                    <a href="{{ url_for('materi') }}" class="materi-btn">📖 Lihat Materi</a>
+                </div>`;
+                    }
+                })
+                .catch((error) => {
+                    console.error("Error:", error);
+                    alert("Terjadi kesalahan saat menyimpan nilai.");
+                });
+        }
+
+        function soal_lanjut() {
+            document.querySelector(".container-cerita").style.display = "none";
+            document.querySelector(".quiz-container").style.display = "block";
+            startTime = new Date(); // Mulai hitung waktu tepat saat kuis muncul
+        }
+
+        // Inisialisasi awal
+        shuffleArray(quizData);
+        loadQuestion();
+    </script>
+</body>
+
+</html>

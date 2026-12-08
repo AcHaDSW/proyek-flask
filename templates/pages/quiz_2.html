@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stage 2 - Quiz</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/quiz.css') }}" />
+
+    <style>
+        /* ===============================
+        🌟 DROP CAP HURUF PERTAMA (SEMUA LAYAR)
+      ================================ */
+        
+        .cerita::first-letter {
+            font-size: 62px !important;
+            font-weight: 700;
+            color: #f5a623;
+            float: left;
+            line-height: 0.8;
+            margin-right: 10px;
+            margin-top: 4px;
+        }
+        /* ===============================
+        🌟 RESPONSIVE MOBILE FIX
+      ================================ */
+        
+        @media (max-width: 768px) {
+            body {
+                text-align: center;
+                overflow-x: hidden;
+            }
+            .back {
+                position: absolute !important;
+                width: 48px;
+                height: 48px;
+                top: 12px;
+                left: 12px;
+                margin: 0 !important;
+                z-index: 12000;
+            }
+            .gambar_back {
+                width: 28px;
+                height: 28px;
+                top: 10px;
+                left: 10px;
+            }
+            .kotak_materi_diatas {
+                width: 50%;
+                height: 60px;
+                margin-top: 20px;
+                border-radius: 40px;
+                font-size: 18px;
+            }
+            .tulisan_materi_diatas {
+                font-size: 22px;
+            }
+            .container-cerita {
+                width: 90%;
+                height: auto;
+                min-height: 400px;
+                top: 130px;
+                padding: 25px 20px;
+            }
+            .cerita {
+                font-size: 20px !important;
+                line-height: 1.6;
+                text-align: justify;
+            }
+            #soal_lanjut {
+                position: relative;
+                margin-top: 25px;
+                font-size: 20px !important;
+                width: 80%;
+            }
+            .quiz-container {
+                width: 90%;
+                padding: 25px;
+                top: 150px;
+            }
+            .question {
+                font-size: 20px;
+            }
+            .options button {
+                width: 100%;
+                font-size: 18px;
+                padding: 12px;
+            }
+            .next-btn {
+                width: 60%;
+                font-size: 18px;
+                padding: 10px;
+            }
+            .result {
+                font-size: 18px;
+            }
+            .result-box {
+                font-size: 18px;
+                padding: 15px;
+            }
+            .materi-btn {
+                font-size: 18px;
+                padding: 10px 20px;
+            }
+            .cerita::first-letter {
+                font-size: 52px !important;
+                line-height: 0.85;
+                margin-right: 8px;
+                margin-top: 2px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <a href="{{ url_for('quiz') }}">
+        <div class="back">
+            <img src="/static/Image/back.png" alt="gambar kembali" class="gambar_back" />
+        </div>
+    </a>
+
+    <div class="kotak_materi_diatas">
+        <div class="tulisan_materi_diatas">Stage 2 - Quiz</div>
+    </div>
+
+    <div class="quiz-container" style="display: none">
+        <div id="quiz">
+            <div class="question" id="question"></div>
+            <div class="options" id="options"></div>
+            <button class="next-btn" id="nextBtn">Next</button>
+        </div>
+        <div class="result" id="result"></div>
+    </div>
+
+    <div class="container-cerita">
+        <div class="cerita-scroll">
+            <p class="cerita">
+                Kamu menyusuri jalan papan kayu ulin menuju bagian dalam hutan rawa gambut di Kalimantan Selatan 🌿. Tanah di bawahnya terasa empuk dan selalu basah. Pemandu lokal menjelaskan, “Tanah gambut ini terbentuk dari tumpukan sisa tumbuhan dan pepohonan yang
+                membusuk tidak sempurna selama ribuan tahun dalam kondisi tergenang air.” <br /><br /> Di sekelilingmu tumbuh pohon-pohon khas rawa seperti gelam, ramin, dan jelutung yang memiliki akar napas dan akar tunjang unik untuk
+                berdiri kokoh di tanah lunak 🌳. Pemandu itu menunjuk ke arah sekat kanal di kejauhan, “Sekat kanal ini dibuat untuk menjaga gambut tetap basah, Nak. Kalau gambut mengering, tanahnya jadi sangat mudah terbakar dan melepaskan emisi karbon
+                besar-besaran ke udara.” <br /><br /> Selain menyimpan karbon berkali-kali lipat lebih banyak dibanding hutan biasa, ekosistem lahan basah ini juga bekerja seperti spons raksasa 💧. Saat musim hujan tiba, lahan gambut menyerap kelebihan
+                air untuk mencegah banjir, dan saat kemarau panjang, ia perlahan melepaskan cadangan air bersih bagi makhluk hidup di sekitarnya.
+                <br /><br /> Masyarakat lokal di sekitar rawa juga hidup selaras dengan alam melalui budaya sungai dan pemanfaatan hasil hutan non-kayu secara bijak, seperti menganyam purun dan memanen madu hutan 🍯. Namun, pembukaan kanal liar dan alih
+                fungsi lahan kini menjadi ancaman serius bagi kelestariannya. <br /><br />Kamu mengangguk kagum karena baru tahu ternyata rawa gambut sepenting itu bagi bumi 😍. Pemandu itu tersenyum, “Menjaga lahan gambut tetap basah berarti menjaga
+                masa depan iklim bumi kita, Nak. Sekarang, ayo buktikan pemahamanmu di tantangan tahap kedua!” ✨
+            </p>
+        </div>
+        <button id="soal_lanjut" onclick="soal_lanjut()">Lanjut</button>
+    </div>
+
+    <script>
+        // ==============================
+        // DATA PERTANYAAN QUIZ
+        // ==============================
+        const quizData = [{
+            question: "Bagaimana proses terbentuknya tanah gambut di lahan basah?",
+            options: [
+                "Tumpukan sisa tumbuhan yang membusuk tidak sempurna selama ribuan tahun",
+                "Endapan pasir laut yang terbawa angin ke tengah hutan",
+                "Letusan gunung berapi purba di dasar sungai",
+                "Pengikisan batu kapur oleh air hujan selama beberapa bulan",
+            ],
+            answer: "Tumpukan sisa tumbuhan yang membusuk tidak sempurna selama ribuan tahun",
+        }, {
+            question: "Mengapa pohon di hutan rawa gambut seperti gelam dan jelutung memiliki akar napas atau akar tunjang?",
+            options: [
+                "Agar daunnya dapat berubah warna saat musim kemarau",
+                "Untuk beradaptasi pada tanah lunak dan kondisi tergenang air",
+                "Untuk mengusir serangga pemakan daun di sekitar batang",
+                "Supaya pohon bisa tumbuh tanpa memerlukan sinar matahari",
+            ],
+            answer: "Untuk beradaptasi pada tanah lunak dan kondisi tergenang air",
+        }, {
+            question: "Apa fungsi utama pembuatan sekat kanal di kawasan hutan rawa gambut?",
+            options: [
+                "Mempercepat pengeringan lahan untuk permukiman baru",
+                "Membendung aliran sungai agar ikan tidak bisa berenang",
+                "Menjaga gambut tetap basah agar tidak mudah terbakar",
+                "Mengubah air rawa yang cokelat menjadi air laut",
+            ],
+            answer: "Menjaga gambut tetap basah agar tidak mudah terbakar",
+        }, {
+            question: "Lahan gambut dijuluki sebagai 'spons raksasa' karena perannya dalam ...",
+            options: [
+                "Menyerap seluruh garam yang berasal dari air laut",
+                "Menghasilkan busa alami di permukaan sungai setiap pagi",
+                "Menahan pergerakan angin topan dari arah samudra",
+                "Menyerap air saat musim hujan dan melepasnya saat kemarau",
+            ],
+            answer: "Menyerap air saat musim hujan dan melepasnya saat kemarau",
+        }, {
+            question: "Apa dampak besar yang terjadi jika lahan gambut mengering dan terbakar?",
+            options: [
+                "Melepaskan emisi karbon dalam jumlah sangat besar ke atmosfer",
+                "Tanah menjadi jauh lebih subur untuk tanaman gurun",
+                "Suhu udara di sekitar hutan menjadi semakin dingin",
+                "Populasi satwa air meningkat drastis di permukaan tanah",
+            ],
+            answer: "Melepaskan emisi karbon dalam jumlah sangat besar ke atmosfer",
+        }, ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let startTime; // Variabel waktu mulai
+
+        const questionEl = document.getElementById("question");
+        const optionsEl = document.getElementById("options");
+        const nextBtn = document.getElementById("nextBtn");
+        const resultEl = document.getElementById("result");
+
+        function loadQuestion() {
+            const current = quizData[currentQuestion];
+            questionEl.textContent = current.question;
+            optionsEl.innerHTML = "";
+            nextBtn.style.display = "none";
+            current.options.forEach((opt) => {
+                const btn = document.createElement("button");
+                btn.textContent = opt;
+                btn.onclick = () => checkAnswer(btn, opt);
+                optionsEl.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(btn, selected) {
+            const correct = quizData[currentQuestion].answer;
+            const buttons = optionsEl.querySelectorAll("button");
+            buttons.forEach((b) => (b.disabled = true));
+            if (selected === correct) {
+                btn.classList.add("correct");
+                score++;
+            } else {
+                btn.classList.add("wrong");
+                buttons.forEach((b) => {
+                    if (b.textContent === correct) b.classList.add("correct");
+                });
+            }
+            nextBtn.style.display = "inline-block";
+        }
+
+        nextBtn.addEventListener("click", () => {
+            currentQuestion++;
+            if (currentQuestion < quizData.length) {
+                loadQuestion();
+            } else {
+                finishQuiz();
+            }
+        });
+
+        function finishQuiz() {
+            document.getElementById("quiz").style.display = "none";
+
+            // 1. Hitung durasi waktu
+            const endTime = new Date();
+            const durasiDetik = Math.floor((endTime - startTime) / 1000);
+
+            const minCorrect = Math.ceil(quizData.length / 2);
+
+            // 2. Kirim ke database
+            fetch("/api/submit_quiz", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({
+                        game_name: "quiz",
+                        stage: 2, // Stage 2
+                        score: score,
+                        total_soal: quizData.length,
+                        time_taken: durasiDetik,
+                    }),
+                })
+                .then((response) => response.json())
+                .then((data) => {
+                    resultEl.innerHTML = `<strong>Kamu menjawab ${score}/${quizData.length} dengan benar!</strong><br>
+                                  <small>Waktu pengerjaan: ${durasiDetik} detik</small><br><br>`;
+
+                    if (data.passed) {
+                        resultEl.innerHTML += `
+                <div class="result-box success">
+                    🎉 Selamat! Kamu berhasil menjawab minimal ${minCorrect} soal dengan benar.<br>
+                    Stage berikutnya telah terbuka!
+                </div>`;
+                        setTimeout(() => {
+                            window.location.href = "{{ url_for('quiz') }}";
+                        }, 3500);
+                    } else {
+                        resultEl.innerHTML += `
+                <div class="result-box fail">
+                    😢 Kamu hanya menjawab ${score} dari ${quizData.length} dengan benar.<br>
+                    <p>Pelajari kembali materinya sebelum mencoba lagi.</p>
+                    <a href="{{ url_for('materi') }}" class="materi-btn">📖 Lihat Materi</a>
+                </div>`;
+                    }
+                })
+                .catch((error) => {
+                    console.error("Error:", error);
+                });
+        }
+
+        function shuffleQuestions(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        function soal_lanjut() {
+            document.querySelector(".container-cerita").style.display = "none";
+            document.querySelector(".quiz-container").style.display = "block";
+            startTime = new Date(); // Catat waktu mulai saat kuis dimulai
+        }
+
+        // Inisialisasi
+        shuffleQuestions(quizData);
+        loadQuestion();
+    </script>
+</body>
+
+</html>

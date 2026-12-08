@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Purun Tikus - Jelajah Rawa</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+         :root {
+            --cream: #f8f5ed;
+            --white: #ffffff;
+            --blue: #dff3fb;
+            --blue-dark: #176b91;
+            --yellow: #ffe39a;
+            --green: #327b5b;
+            --dark: #263b32;
+            --muted: #7a8b80;
+            --border: #e5e5dd;
+            --shadow: 0 8px 25px rgba(30, 45, 35, .08);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Poppins, sans-serif;
+            background: var(--cream);
+            color: var(--dark);
+        }
+        /* ================= NAVBAR ================= */
+        
+        .navbar {
+            min-height: 82px;
+            padding: 12px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .brand {
+            font-size: 25px;
+            font-weight: 800;
+            color: var(--blue-dark);
+            letter-spacing: -1px;
+        }
+        
+        .brand small {
+            display: block;
+            font-size: 10px;
+            letter-spacing: 3px;
+            color: var(--muted);
+        }
+        
+        .back-btn {
+            text-decoration: none;
+            background: var(--blue);
+            color: var(--blue-dark);
+            padding: 12px 22px;
+            border-radius: 14px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: .25s;
+        }
+        
+        .back-btn:hover {
+            background: var(--blue-dark);
+            color: white;
+            transform: translateY(-2px);
+        }
+        /* ================= LAYOUT ================= */
+        
+        .main-container {
+            width: 92%;
+            max-width: 1600px;
+            margin: 30px auto 38px;
+            display: grid;
+            grid-template-columns: 1.05fr 1fr;
+            grid-template-areas: "image material" "video gallery";
+            gap: 22px;
+            align-items: stretch;
+        }
+        /* ================= GAMBAR UTAMA ================= */
+        
+        .image-panel {
+            grid-area: image;
+            background: white;
+            padding: 14px;
+            border-radius: 22px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+        
+        .image-wrapper {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+        }
+        
+        .main-image {
+            width: 100%;
+            height: 390px;
+            object-fit: cover;
+            display: block;
+            border-radius: 15px;
+            animation: purunFloat 5s ease-in-out infinite;
+            transition: transform .7s, filter .7s;
+        }
+        
+        @keyframes purunFloat {
+            0%,
+            100% {
+                transform: scale(1) translateY(0);
+            }
+            50% {
+                transform: scale(1.015) translateY(-3px);
+            }
+        }
+        
+        .image-shine {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, .05) 35%, rgba(255, 255, 255, .55) 50%, rgba(255, 255, 255, .08) 65%, transparent 80%);
+            transform: translateX(-150%) skewX(-20deg);
+            animation: purunShine 6s ease-in-out infinite;
+        }
+        
+        @keyframes purunShine {
+            0%,
+            15% {
+                transform: translateX(-150%) skewX(-20deg);
+            }
+            65%,
+            100% {
+                transform: translateX(250%) skewX(-20deg);
+            }
+        }
+        
+        .image-wrapper:hover .main-image {
+            transform: scale(1.06);
+            filter: brightness(1.08) saturate(1.15);
+        }
+        
+        .image-caption {
+            padding: 16px 5px 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .image-caption strong {
+            color: var(--blue-dark);
+            font-size: 15px;
+        }
+        
+        .image-caption span {
+            color: var(--muted);
+            font-size: 11px;
+        }
+        /* ================= INFO TANAMAN ================= */
+        
+        .plant-info-panel {
+            margin-top: 22px;
+            padding: 20px;
+            background: linear-gradient(145deg, #fff, #f0f8f0);
+            border: 1px solid #dce9dc;
+            border-radius: 18px;
+        }
+        
+        .plant-info-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+        
+        .plant-title-icon {
+            width: 45px;
+            height: 45px;
+            display: grid;
+            place-items: center;
+            background: #e1f2df;
+            border-radius: 14px;
+            font-size: 23px;
+        }
+        
+        .plant-info-title h3 {
+            font-size: 15px;
+            color: var(--green);
+        }
+        
+        .plant-info-title p {
+            font-size: 10px;
+            color: #82958a;
+            margin-top: 4px;
+        }
+        
+        .plant-info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+        
+        .plant-info-card {
+            background: white;
+            border: 1px solid #e3eee2;
+            padding: 14px 10px;
+            border-radius: 14px;
+            text-align: center;
+            transition: .3s;
+        }
+        
+        .plant-info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(50, 123, 91, .12);
+        }
+        
+        .plant-icon {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+        
+        .plant-info-card h4 {
+            font-size: 11px;
+            color: var(--green);
+            margin-bottom: 7px;
+        }
+        
+        .plant-info-card p {
+            font-size: 10px;
+            line-height: 1.7;
+            color: #75877a;
+        }
+        
+        .plant-quote {
+            margin-top: 15px;
+            background: #e5f3e5;
+            border-radius: 12px;
+            padding: 13px;
+            color: var(--green);
+            font-size: 11px;
+            line-height: 1.8;
+        }
+        /* ================= MATERI ================= */
+        
+        .material-panel {
+            grid-area: material;
+            background: #fffdf7;
+            padding: 30px;
+            border-radius: 22px;
+            border: 1px solid #eee5ce;
+            box-shadow: var(--shadow);
+        }
+        
+        .material-label {
+            display: inline-block;
+            background: var(--yellow);
+            color: #79530a;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 8px 15px;
+            border-radius: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .material-panel h2 {
+            font-size: 27px;
+            color: #51402a;
+            margin-bottom: 18px;
+        }
+        
+        .material-text {
+            font-size: 14px;
+            line-height: 1.9;
+            color: #75664f;
+            text-align: justify;
+            max-height: 275px;
+            overflow: hidden;
+            transition: max-height .4s;
+        }
+        
+        .material-text.expanded {
+            max-height: 3000px;
+        }
+        
+        .material-text p {
+            margin-bottom: 14px;
+        }
+        
+        .material-text a,
+        .reference-box a {
+            color: var(--blue-dark);
+            font-weight: 600;
+            text-decoration: none;
+        }
+        
+        .read-more {
+            margin-top: 18px;
+            border: none;
+            background: #f6d78b;
+            padding: 11px 20px;
+            border-radius: 10px;
+            color: #644500;
+            font-weight: 600;
+            font-size: 12px;
+            cursor: pointer;
+            transition: .2s;
+        }
+        
+        .read-more:hover {
+            background: #f2c85f;
+            transform: translateY(-2px);
+        }
+        
+        .reference-box {
+            margin-top: 20px;
+            padding: 15px;
+            background: #eef7f0;
+            border: 1px solid #d5e9d9;
+            border-radius: 14px;
+        }
+        
+        .reference-box h3 {
+            color: var(--green);
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        
+        .reference-box ol {
+            padding-left: 20px;
+        }
+        
+        .reference-box li {
+            margin-bottom: 9px;
+            font-size: 11px;
+            line-height: 1.7;
+            color: #5e7666;
+        }
+        /* ================= VIDEO ================= */
+        
+        .video-panel {
+            grid-area: video;
+            background: linear-gradient(145deg, #e4f6fc, #d6eef8);
+            border: 1px solid #c5e8f6;
+            border-radius: 22px;
+            padding: 22px;
+            box-shadow: var(--shadow);
+        }
+        
+        .panel-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        
+        .panel-heading h3 {
+            font-size: 20px;
+            color: var(--blue-dark);
+        }
+        
+        .panel-heading span {
+            font-size: 11px;
+            color: #56869c;
+        }
+        
+        .video-thumbnail {
+            position: relative;
+            width: 100%;
+            height: 270px;
+            overflow: hidden;
+            border: none;
+            border-radius: 16px;
+            cursor: pointer;
+            background: #b4dce9;
+            padding: 0;
+        }
+        
+        .video-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: .4s;
+            filter: brightness(.78);
+        }
+        
+        .video-thumbnail:hover img {
+            transform: scale(1.06);
+            filter: brightness(.65);
+        }
+        
+        .video-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            color: white;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, .35);
+        }
+        
+        .play-button {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--blue-dark);
+            font-size: 25px;
+            padding-left: 4px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .2);
+            transition: .3s;
+        }
+        
+        .video-thumbnail:hover .play-button {
+            transform: scale(1.12);
+            background: var(--yellow);
+        }
+        
+        .video-title-overlay {
+            font-size: 17px;
+            font-weight: 700;
+        }
+        
+        .video-description {
+            margin: 13px 0 17px;
+            color: #47768c;
+            font-size: 13px;
+            line-height: 1.75;
+        }
+        
+        .learning-title {
+            color: var(--blue-dark);
+            font-size: 14px;
+            font-weight: 700;
+            margin: 3px 0 12px;
+        }
+        
+        .learning-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+        
+        .learning-card {
+            background: rgba(255, 255, 255, .78);
+            border: 1px solid #c8e7f3;
+            border-radius: 14px;
+            padding: 15px 10px;
+            text-align: center;
+            min-height: 112px;
+            transition: .25s;
+        }
+        
+        .learning-card:hover {
+            transform: translateY(-4px);
+            background: white;
+            box-shadow: 0 8px 18px rgba(23, 107, 145, .1);
+        }
+        
+        .learning-icon {
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+        
+        .learning-card h4 {
+            font-size: 11px;
+            color: #365d70;
+            margin-bottom: 5px;
+        }
+        
+        .learning-card p {
+            font-size: 10px;
+            color: #7b929d;
+            line-height: 1.5;
+        }
+        
+        .learning-note {
+            margin-top: 13px;
+            padding: 12px 14px;
+            border-radius: 12px;
+            background: #cceaf6;
+            color: #376e86;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+        /* ================= GALERI SKIN ML ================= */
+        
+        .gallery-panel {
+            grid-area: gallery;
+            background: white;
+            border-radius: 22px;
+            padding: 22px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+        }
+        
+        .gallery-panel .panel-heading h3 {
+            color: var(--green);
+        }
+        
+        .gallery-panel .panel-heading span {
+            color: var(--muted);
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        /* KARTU GALERI */
+        
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            padding: 0;
+            border: 1px solid #dce8df;
+            border-radius: 15px;
+            background: #f5f5ef;
+            cursor: pointer;
+            text-align: left;
+            transform: translateY(0);
+            transition: transform .4s ease, box-shadow .4s ease, border-color .4s ease;
+        }
+        /* FOTO */
+        
+        .gallery-item img {
+            width: 100%;
+            height: 155px;
+            display: block;
+            object-fit: cover;
+            transition: transform .7s ease, filter .5s ease;
+        }
+        /* KILAU OTOMATIS */
+        
+        .gallery-item::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+            background: linear-gradient(115deg, transparent 15%, rgba(255, 255, 255, .05) 30%, rgba(255, 255, 255, .75) 50%, rgba(255, 255, 255, .10) 65%, transparent 85%);
+            transform: translateX(-150%) skewX(-20deg);
+            animation: galleryShine 5.5s ease-in-out infinite;
+        }
+        /* DELAY BERBEDA UNTUK SETIAP FOTO */
+        
+        .gallery-item:nth-child(2)::before {
+            animation-delay: 1.2s;
+        }
+        
+        .gallery-item:nth-child(3)::before {
+            animation-delay: 2.4s;
+        }
+        
+        .gallery-item:nth-child(4)::before {
+            animation-delay: 3.6s;
+        }
+        
+        @keyframes galleryShine {
+            0%,
+            15% {
+                transform: translateX(-150%) skewX(-20deg);
+            }
+            65%,
+            100% {
+                transform: translateX(250%) skewX(-20deg);
+            }
+        }
+        /* GLOW DAN ZOOM */
+        
+        .gallery-item:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: #b8e6c7;
+            box-shadow: 0 0 8px rgba(105, 255, 160, .35), 0 0 18px rgba(105, 255, 160, .25), 0 10px 25px rgba(46, 125, 78, .2);
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.12);
+            filter: brightness(1.12) saturate(1.2);
+        }
+        /* BORDER BERCAHAYA */
+        
+        .gallery-item::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border: 2px solid transparent;
+            border-radius: 15px;
+            pointer-events: none;
+            transition: .4s;
+        }
+        
+        .gallery-item:hover::after {
+            border-color: rgba(130, 255, 180, .7);
+            box-shadow: inset 0 0 15px rgba(130, 255, 180, .2);
+        }
+        /* LABEL GALERI */
+        
+        .gallery-item span {
+            display: block;
+            position: relative;
+            z-index: 3;
+            background: white;
+            padding: 10px 12px;
+            font-size: 11px;
+            font-weight: 600;
+            color: #53665a;
+        }
+        /* FAKTA */
+        
+        .fact-box {
+            margin-top: 17px;
+            padding: 17px 19px;
+            background: #fff4cf;
+            border-radius: 14px;
+            border: 1px solid #f4df9e;
+        }
+        
+        .fact-box h4 {
+            font-size: 13px;
+            color: #8c681b;
+            margin-bottom: 7px;
+        }
+        
+        .fact-box p {
+            font-size: 12px;
+            color: #7d6738;
+            line-height: 1.7;
+        }
+        
+        .fact-button {
+            margin-top: 11px;
+            background: #f4d47e;
+            color: #73530b;
+            border: none;
+            padding: 9px 15px;
+            border-radius: 9px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .2s;
+        }
+        
+        .fact-button:hover {
+            background: #edc45c;
+            transform: translateY(-2px);
+        }
+        /* ================= FOOTER ================= */
+        
+        .footer {
+            padding: 20px;
+            text-align: center;
+            background: #e8e9df;
+            color: #718077;
+            font-size: 11px;
+        }
+        /* ================= MODAL ================= */
+        
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 25, 20, .85);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 9999;
+        }
+        
+        .modal-backdrop.active {
+            display: flex;
+        }
+        
+        .modal-box {
+            position: relative;
+            width: 100%;
+            max-width: 1000px;
+            background: #101a14;
+            border-radius: 18px;
+            overflow: hidden;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 40px;
+            height: 40px;
+            background: white;
+            color: var(--dark);
+            border: none;
+            border-radius: 10px;
+            font-size: 23px;
+            cursor: pointer;
+            z-index: 5;
+        }
+        
+        .modal-media {
+            width: 100%;
+            height: min(75vh, 650px);
+            display: block;
+            object-fit: contain;
+            border: none;
+            background: #101a14;
+        }
+        
+        .modal-navigation {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: none;
+            background: white;
+            color: var(--dark);
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        .modal-prev {
+            left: 15px;
+        }
+        
+        .modal-next {
+            right: 15px;
+        }
+        /* ================= RESPONSIVE ================= */
+        
+        @media (max-width:1000px) {
+            .main-container {
+                grid-template-columns: 1fr 1fr;
+                gap: 15px;
+            }
+            .main-image {
+                height: 300px;
+            }
+            .material-panel {
+                padding: 22px;
+            }
+            .material-panel h2 {
+                font-size: 21px;
+            }
+            .video-thumbnail {
+                height: 220px;
+            }
+            .gallery-item img {
+                height: 125px;
+            }
+        }
+        
+        @media (max-width:650px) {
+            .navbar {
+                min-height: 68px;
+                padding: 10px 4%;
+            }
+            .brand {
+                position: relative;
+                display: inline-block;
+                font-size: 25px;
+                font-weight: 800;
+                letter-spacing: -1px;
+                background: linear-gradient(110deg, #176b91 20%, #38a9dc 40%, #ffffff 50%, #38a9dc 60%, #176b91 80%);
+                background-size: 250% auto;
+                background-clip: text;
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                animation: brandShine 4s linear infinite;
+            }
+            .brand small {
+                display: block;
+                font-size: 10px;
+                letter-spacing: 3px;
+                color: #7a8b80;
+                -webkit-text-fill-color: #7a8b80;
+            }
+            @keyframes brandShine {
+                from {
+                    background-position: 200% center;
+                }
+                to {
+                    background-position: -200% center;
+                }
+            }
+            .back-btn {
+                text-decoration: none;
+                background: var(--blue);
+                color: var(--blue-dark);
+                padding: 13px 25px;
+                border-radius: 15px;
+                font-size: 14px;
+                font-weight: 600;
+                transition: .25s;
+            }
+            .back-btn:hover {
+                background: var(--blue-dark);
+                color: white;
+                transform: translateY(-2px);
+            }
+            .main-container {
+                width: 94%;
+                margin-top: 18px;
+                grid-template-columns: 1fr;
+                grid-template-areas: "image" "material" "video" "gallery";
+                gap: 14px;
+            }
+            .main-image {
+                height: 260px;
+            }
+            .material-panel {
+                padding: 22px;
+            }
+            .material-text {
+                max-height: 260px;
+                font-size: 12px;
+            }
+            .video-panel,
+            .gallery-panel {
+                padding: 17px;
+            }
+            .video-thumbnail {
+                height: 220px;
+            }
+            .learning-cards {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .learning-card {
+                min-height: 105px;
+            }
+            .gallery-item img {
+                height: 125px;
+            }
+            .plant-info-panel {
+                padding: 15px;
+            }
+            .plant-info-grid {
+                grid-template-columns: 1fr;
+            }
+            .plant-info-card {
+                display: flex;
+                align-items: center;
+                text-align: left;
+                gap: 12px;
+            }
+            .plant-icon {
+                margin: 0;
+                flex-shrink: 0;
+            }
+            /* ANIMASI GALERI HP */
+            .gallery-item:hover {
+                transform: translateY(-4px);
+            }
+        }
+        
+        @media (max-width:390px) {
+            .learning-cards {
+                grid-template-columns: 1fr;
+            }
+            .learning-card {
+                min-height: auto;
+                display: flex;
+                align-items: center;
+                text-align: left;
+                gap: 10px;
+                padding: 10px;
+            }
+            .learning-icon {
+                margin: 0;
+                flex-shrink: 0;
+            }
+            .gallery-grid {
+                gap: 9px;
+            }
+            .gallery-item img {
+                height: 105px;
+            }
+        }
+        /* AKSESIBILITAS */
+        
+        @media (prefers-reduced-motion: reduce) {
+            .main-image,
+            .image-shine,
+            .gallery-item::before {
+                animation: none !important;
+            }
+            *,
+            *::before,
+            *::after {
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="brand">
+            JELAJAH RAWA
+            <small>MEDIA EDUKASI LINGKUNGAN</small>
+        </div>
+
+        <a href="{{ url_for('flora_rawa') }}" class="back-btn">
+            Kembali
+        </a>
+    </header>
+
+    <main class="main-container">
+
+        <!-- GAMBAR UTAMA -->
+        <section class="image-panel">
+
+            <div class="image-wrapper">
+                <img src="/static/Image/purun_tikus2.jpg" alt="Purun Tikus" class="main-image">
+
+                <div class="image-shine"></div>
+            </div>
+
+            <div class="image-caption">
+                <strong>Gambar Purun Tikus</strong>
+                <span>Flora khas kawasan rawa</span>
+            </div>
+
+            <!-- INFORMASI -->
+            <div class="plant-info-panel">
+
+                <div class="plant-info-title">
+                    <span class="plant-title-icon">🌿</span>
+
+                    <div>
+                        <h3>Kenali Purun Tikus Lebih Dekat</h3>
+                        <p>Jelajahi keunikan tumbuhan rawa</p>
+                    </div>
+                </div>
+
+                <div class="plant-info-grid">
+
+                    <div class="plant-info-card">
+                        <div class="plant-icon">🌱</div>
+                        <h4>Ciri Tumbuhan</h4>
+                        <p>Batang tegak, ramping, berbentuk silindris dan tidak bercabang.</p>
+                    </div>
+
+                    <div class="plant-info-card">
+                        <div class="plant-icon">💧</div>
+                        <h4>Habitat</h4>
+                        <p>Tumbuh di kawasan rawa, terutama lahan rawa sulfat masam.</p>
+                    </div>
+
+                    <div class="plant-info-card">
+                        <div class="plant-icon">🧺</div>
+                        <h4>Pemanfaatan</h4>
+                        <p>Purun dimanfaatkan masyarakat sebagai bahan kerajinan anyaman.</p>
+                    </div>
+
+                </div>
+
+                <div class="plant-quote">
+                    ✨ Kenali tumbuhannya, cintai rawa, dan jaga alam Kalimantan Selatan!
+                </div>
+            </div>
+        </section>
+
+        <!-- MATERI -->
+        <section class="material-panel">
+
+            <span class="material-label">MATERI EDUKASI</span>
+            <h2>Mengenal Purun Tikus</h2>
+
+            <div class="material-text" id="materialText">
+
+                <p>
+                    Purun tikus (<i>Eleocharis dulcis</i>) merupakan tumbuhan dari famili teki-tekian (Cyperaceae) yang dapat ditemukan pada kawasan rawa, terutama lahan rawa sulfat masam. Tumbuhan ini memiliki batang tegak berbentuk silindris, tidak
+                    bercabang, dan berongga. Karakteristik serta habitat purun tikus dijelaskan dalam penelitian mengenai vegetasi rawa di Kalimantan Selatan
+                    <a href="https://ppjp.ulm.ac.id/journal/index.php/wb/article/view/5462" target="_blank" rel="noopener">[1]</a>.
+                </p>
+
+                <p>
+                    Purun tikus memiliki manfaat ekologis bagi lingkungan rawa. Tumbuhan ini diketahui mampu menyerap unsur tertentu dari lingkungan dan berpotensi dimanfaatkan sebagai biofilter pada lahan rawa. Informasi mengenai potensi purun tikus tersebut dibahas dalam
+                    publikasi Balittra
+                    <a href="https://repository.pertanian.go.id/items/a2bc05ba-8a22-4926-b9d8-118f2056de8f" target="_blank" rel="noopener">[2]</a>.
+                </p>
+
+                <p>
+                    Selain memiliki manfaat ekologis, purun juga dimanfaatkan masyarakat Kalimantan Selatan sebagai bahan kerajinan anyaman tradisional. Batangnya dikeringkan dan ditumbuk agar lebih pipih sehingga mudah dianyam menjadi tikar, tas, bakul, topi, dan berbagai
+                    produk kerajinan. Pemanfaatan purun sebagai bahan kerajinan dijelaskan dalam dokumentasi Kampung Purun Banjarbaru
+                    <a href="https://diskominfomc.kalselprov.go.id/2019/05/22/kampung-purun/" target="_blank" rel="noopener">[3]</a>.
+                </p>
+
+                <p>
+                    Kerajinan anyaman purun merupakan salah satu bentuk kearifan lokal masyarakat Kalimantan Selatan. Kegiatan ini juga memberikan nilai ekonomi melalui pengolahan tumbuhan rawa menjadi produk yang bermanfaat. Informasi mengenai kerajinan purun dapat ditemukan
+                    pada Indonesia Travel
+                    <a href="https://www.indonesia.travel/id/id/travel-ideas/heritage/anyaman-purun" target="_blank" rel="noopener">[4]</a>.
+                </p>
+
+                <p>
+                    Dengan demikian, purun tikus tidak hanya berperan sebagai bagian dari ekosistem rawa, tetapi juga memiliki potensi pemanfaatan bagi masyarakat. Pengelolaan dan pemanfaatan tumbuhan rawa secara bijak dapat mendukung pelestarian lingkungan sekaligus menjaga
+                    keberlanjutan kerajinan lokal.
+                </p>
+            </div>
+
+            <button class="read-more" id="readMore">
+                Baca Selengkapnya
+            </button>
+
+            <!-- REFERENSI -->
+            <div class="reference-box">
+                <h3>Referensi Materi</h3>
+
+                <ol>
+                    <li>
+                        Hardiansyah, Noorhidayati, & Mahrudin. Keragaman Jenis Vegetasi di Kawasan Rawa Tanpa Pohon Desa Bati-Bati Kabupaten Tanah Laut.
+                        <a href="https://ppjp.ulm.ac.id/journal/index.php/wb/article/view/5462" target="_blank" rel="noopener">Baca penelitian ULM</a>
+                    </li>
+
+                    <li>
+                        Balittra – Kementerian Pertanian. Publikasi mengenai manfaat purun tikus pada ekosistem lahan rawa.
+                        <a href="https://repository.pertanian.go.id/items/a2bc05ba-8a22-4926-b9d8-118f2056de8f" target="_blank" rel="noopener">Baca sumber Balittra</a>
+                    </li>
+
+                    <li>
+                        Pemerintah Provinsi Kalimantan Selatan. Kampung Purun Banjarbaru dan pemanfaatan purun sebagai kerajinan.
+                        <a href="https://diskominfomc.kalselprov.go.id/2019/05/22/kampung-purun/" target="_blank" rel="noopener">Baca dokumentasi</a>
+                    </li>
+
+                    <li>
+                        Indonesia Travel. Anyaman Purun sebagai kerajinan tradisional khas Kalimantan Selatan.
+                        <a href="https://www.indonesia.travel/id/id/travel-ideas/heritage/anyaman-purun" target="_blank" rel="noopener">Baca artikel</a>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- VIDEO -->
+        <section class="video-panel">
+
+            <div class="panel-heading">
+                <h3>Video Edukasi</h3>
+                <span>PEMBELAJARAN</span>
+            </div>
+
+            <button class="video-thumbnail" id="openVideo">
+
+                <img src="/static/Image/thumbnail_purun_tikus.png" alt="Thumbnail video Purun Tikus">
+
+                <div class="video-overlay">
+                    <span class="play-button">▶</span>
+                    <span class="video-title-overlay">Video Purun Tikus</span>
+                </div>
+            </button>
+
+            <p class="video-description">
+                Saksikan video edukasi mengenai Purun Tikus dan pemanfaatannya sebagai kerajinan tradisional masyarakat Kalimantan Selatan.
+            </p>
+
+            <div class="learning-title">
+                ✦ Setelah menonton, kenali juga:
+            </div>
+
+            <div class="learning-cards">
+
+                <article class="learning-card">
+                    <div class="learning-icon">🌿</div>
+                    <div>
+                        <h4>Mengenal Purun</h4>
+                        <p>Ciri dan habitat tanaman rawa.</p>
+                    </div>
+                </article>
+
+                <article class="learning-card">
+                    <div class="learning-icon">🧺</div>
+                    <div>
+                        <h4>Proses Anyaman</h4>
+                        <p>Dari batang menjadi kerajinan.</p>
+                    </div>
+                </article>
+
+                <article class="learning-card">
+                    <div class="learning-icon">🌱</div>
+                    <div>
+                        <h4>Manfaat Rawa</h4>
+                        <p>Peran rawa bagi lingkungan.</p>
+                    </div>
+                </article>
+
+            </div>
+
+            <div class="learning-note">
+                <strong>Info pembelajaran:</strong> Purun dapat dimanfaatkan menjadi produk bernilai ekonomi sekaligus memperkenalkan kearifan lokal masyarakat Kalimantan Selatan.
+            </div>
+        </section>
+
+        <!-- GALERI FOTO ANIMASI -->
+        <section class="gallery-panel">
+
+            <div class="panel-heading">
+                <h3>Galeri Foto</h3>
+                <span>4 FOTO</span>
+            </div>
+
+            <div class="gallery-grid">
+
+                <button class="gallery-item" data-index="0">
+                    <img src="/static/Image/purun_tikus1.jpg" alt="Eceng gondok">
+                    <span>Gambar 1 - Purun Tikus</span>
+                </button>
+
+                <button class="gallery-item" data-index="1">
+                    <img src="/static/Image/purun_tikus2.jpg" alt="Hydrilla">
+                    <span>Gambar 2 - Purun Tikus</span>
+                </button>
+
+                <button class="gallery-item" data-index="2">
+                    <img src="/static/Image/purun_tikus3.jpg" alt="Kangkung rawa">
+                    <span>Gambar 3 - Purun Tikus</span>
+                </button>
+
+                <button class="gallery-item" data-index="3">
+                    <img src="/static/Image/purun_tikus4.jpg" alt="Teratai rawa">
+                    <span>Gambar 4 - Purun Tikus</span>
+                </button>
+
+            </div>
+
+            <!-- FAKTA -->
+            <div class="fact-box">
+                <h4>✦ Tahukah Kamu?</h4>
+
+                <p id="factText">
+                    Batang purun dikeringkan terlebih dahulu sebelum digunakan sebagai bahan anyaman.
+                </p>
+
+                <button class="fact-button" id="newFact">
+                    Fakta Berikutnya
+                </button>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        Jelajah Rawa — Media Edukasi Ekosistem Rawa
+    </footer>
+
+    <!-- MODAL -->
+    <div class="modal-backdrop" id="modalBackdrop">
+        <div class="modal-box">
+
+            <button class="modal-close" id="modalClose">×</button>
+
+            <div id="modalContent"></div>
+
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        /* ================= BACA SELENGKAPNYA ================= */
+
+        const materialText = document.getElementById("materialText");
+        const readMore = document.getElementById("readMore");
+
+        readMore.addEventListener("click", function() {
+
+            const expanded =
+                materialText.classList.toggle("expanded");
+
+            materialText.style.maxHeight =
+                expanded ? "3000px" : "275px";
+
+            readMore.textContent =
+                expanded ?
+                "Tampilkan Lebih Sedikit" :
+                "Baca Selengkapnya";
+
+        });
+
+
+        /* ================= MODAL ================= */
+
+        const backdrop =
+            document.getElementById("modalBackdrop");
+
+        const modalContent =
+            document.getElementById("modalContent");
+
+        function openModal(content) {
+            modalContent.innerHTML = content;
+            backdrop.classList.add("active");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeModal() {
+            backdrop.classList.remove("active");
+            modalContent.innerHTML = "";
+            document.body.style.overflow = "";
+        }
+
+        document.getElementById("modalClose")
+            .addEventListener("click", closeModal);
+
+        backdrop.addEventListener("click", function(event) {
+            if (event.target === backdrop) {
+                closeModal();
+            }
+        });
+
+        document.addEventListener("keydown", function(event) {
+            if (event.key === "Escape") {
+                closeModal();
+            }
+        });
+
+
+        /* ================= VIDEO ================= */
+
+        document.getElementById("openVideo")
+            .addEventListener("click", function() {
+
+                openModal(`
+                    <iframe
+                        class="modal-media"
+                        src="https://www.youtube.com/embed/825twjHgblg?autoplay=1"
+                        title="Video Edukasi Purun Tikus"
+                        allow="autoplay; encrypted-media; picture-in-picture"
+                        allowfullscreen>
+                    </iframe>
+                `);
+
+            });
+
+
+        /* ================= GALERI FOTO ================= */
+
+        const galleryItems =
+            document.querySelectorAll(".gallery-item");
+
+        const images =
+            Array.from(galleryItems).map(function(item) {
+                return item.querySelector("img").src;
+            });
+
+        let currentIndex = 0;
+
+        function showImage(index) {
+
+            currentIndex = index;
+
+            openModal(`
+                <img
+                    class="modal-media"
+                    src="${images[index]}"
+                    alt="Foto galeri rawa">
+
+                <button
+                    class="modal-navigation modal-prev"
+                    id="prevImage">‹</button>
+
+                <button
+                    class="modal-navigation modal-next"
+                    id="nextImage">›</button>
+            `);
+
+            document.getElementById("prevImage")
+                .onclick = function() {
+                    showImage(
+                        (currentIndex - 1 + images.length) %
+                        images.length
+                    );
+                };
+
+            document.getElementById("nextImage")
+                .onclick = function() {
+                    showImage(
+                        (currentIndex + 1) %
+                        images.length
+                    );
+                };
+        }
+
+        galleryItems.forEach(function(item, index) {
+            item.addEventListener("click", function() {
+                showImage(index);
+            });
+        });
+
+
+        /* ================= FAKTA MENARIK ================= */
+
+        const facts = [
+
+            "Batang purun dikeringkan terlebih dahulu sebelum digunakan sebagai bahan anyaman.",
+
+            "Batang purun ditumbuk agar pipih dan lebih lentur ketika dianyam.",
+
+            "Purun dapat dimanfaatkan menjadi tikar, tas, bakul, dan berbagai produk kerajinan.",
+
+            "Kampung Purun di Cempaka, Banjarbaru, dikenal sebagai sentra kerajinan purun.",
+
+            "Kerajinan purun merupakan bagian dari kearifan lokal masyarakat Kalimantan Selatan.",
+
+            "Pemanfaatan purun menjadi kerajinan dapat mendukung ekonomi masyarakat."
+
+        ];
+
+        let factIndex = 0;
+
+        const factText =
+            document.getElementById("factText");
+
+        document.getElementById("newFact")
+            .addEventListener("click", function() {
+
+                factIndex =
+                    (factIndex + 1) % facts.length;
+
+                factText.style.opacity = 0;
+
+                setTimeout(function() {
+                    factText.textContent = facts[factIndex];
+                    factText.style.opacity = 1;
+                }, 150);
+
+            });
+    </script>
+
+</body>
+
+</html>

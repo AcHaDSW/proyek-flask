@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stage 10 - Quiz</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/quiz.css') }}" />
+    <style>
+        /* ===============================
+        🌟 DROP CAP HURUF PERTAMA (SEMUA LAYAR)
+      ================================ */
+        
+        .cerita::first-letter {
+            font-size: 62px !important;
+            font-weight: 700;
+            color: #f5a623;
+            float: left;
+            line-height: 0.8;
+            margin-right: 10px;
+            margin-top: 4px;
+        }
+        /* ===============================
+        🌟 RESPONSIVE MOBILE FIX
+      ================================ */
+        
+        @media (max-width: 768px) {
+            body {
+                text-align: center;
+                overflow-x: hidden;
+            }
+            .back {
+                position: absolute !important;
+                width: 48px;
+                height: 48px;
+                top: 12px;
+                left: 12px;
+                margin: 0 !important;
+                z-index: 12000;
+            }
+            .gambar_back {
+                width: 28px;
+                height: 28px;
+                top: 10px;
+                left: 10px;
+            }
+            .kotak_materi_diatas {
+                width: 50%;
+                height: 60px;
+                margin-top: 20px;
+                border-radius: 40px;
+                font-size: 18px;
+            }
+            .tulisan_materi_diatas {
+                font-size: 22px;
+            }
+            .container-cerita {
+                width: 90%;
+                height: auto;
+                min-height: 400px;
+                top: 130px;
+                padding: 25px 20px;
+            }
+            .cerita {
+                font-size: 20px !important;
+                line-height: 1.6;
+                text-align: justify;
+            }
+            .cerita::first-letter {
+                font-size: 52px !important;
+                line-height: 0.85;
+                margin-right: 8px;
+                margin-top: 2px;
+            }
+            #soal_lanjut {
+                position: relative;
+                margin-top: 25px;
+                font-size: 20px !important;
+                width: 80%;
+            }
+            .quiz-container {
+                width: 90%;
+                padding: 25px;
+                top: 150px;
+            }
+            .question {
+                font-size: 20px;
+            }
+            .options button {
+                width: 100%;
+                font-size: 18px;
+                padding: 12px;
+            }
+            .next-btn {
+                width: 60%;
+                font-size: 18px;
+                padding: 10px;
+            }
+            .result {
+                font-size: 18px;
+            }
+            .result-box {
+                font-size: 18px;
+                padding: 15px;
+            }
+            .materi-btn {
+                font-size: 18px;
+                padding: 10px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <a href="{{ url_for('quiz') }}">
+        <div class="back">
+            <img src="/static/Image/back.png" alt="gambar kembali" class="gambar_back" />
+        </div>
+    </a>
+
+    <div class="kotak_materi_diatas">
+        <div class="tulisan_materi_diatas">Stage 10 - Quiz</div>
+    </div>
+
+    <div class="quiz-container" style="display: none">
+        <div id="quiz">
+            <div class="question" id="question"></div>
+            <div class="options" id="options"></div>
+            <button class="next-btn" id="nextBtn">Next</button>
+        </div>
+        <div class="result" id="result"></div>
+    </div>
+
+    <div class="container-cerita">
+        <div class="cerita-scroll">
+            <p class="cerita">
+                Keesokan paginya sebelum kamu pulang, pemandu lokal mengajakmu berdiri di menara pandang kayu yang menghadap ke seluruh penjuru alam Kalimantan Selatan 🌅. Dari ketinggian, terlihat jelas bentang alam lahan basah yang saling terhubung: hamparan rawa terbuka,
+                hutan gambut yang rimbun, garis pantai mangrove, hingga petak sawah dan kolam buatan warga 🌿. <br /><br /> Kamu menatap peta perjalananmu sambil tersenyum bangga. “Aku sekarang mengerti, Pak! Di <b>Rawa</b> ada Kerbau
+                Rawa, Ikan Papuyu, dan Purun Tikus; di <b>Gambut</b> ada Orangutan, Buaya Sinyulong, dan pohon Jelutung Rawa; di <b>Mangrove</b> ada Bekantan, Kepiting Bakau, dan pohon Bakau; lalu di lahan <b>Buatan</b> ada Ikan Nila, Katak Sawah, dan
+                Genjer!” 😊 <br /><br /> Pemandu lokal mengangguk penuh rasa bangga. “Tepat sekali, Nak! Semua ekosistem lahan basah ini saling terhubung oleh aliran air. Jika satu bagian rusak karena sampah atau kebakaran, maka tumbuhan dan hewan di
+                tempat lain juga akan ikut terganggu.” 💧 <br /><br /> Ia menyerahkan sebuah lencana kayu kecil berukir daun bakau dan bekantan kepadamu 🏅. “Ini adalah ujian terakhir untuk mendapatkan gelar resmi sebagai <b>Duta Cilik Penjaga Lahan Basah</b>.
+                Jawablah semua pertanyaan dengan teliti dan penuh semangat!” <br /><br /> Kamu menarik napas panjang dengan penuh percaya diri. Petualangan dari Stage 1 hingga Stage 10 ini mengajarkan satu pesan penting:
+                <i>menjaga flora dan fauna lahan basah berarti menjaga kehidupan kita
+          semua di masa depan.</i> 🌍✨
+            </p>
+        </div>
+        <button id="soal_lanjut" onclick="soal_lanjut()">Lanjut</button>
+    </div>
+
+    <script>
+        // ==============================
+        // DATA PERTANYAAN QUIZ FINAL (100% DARI LIST MATERI 4 EKOSISTEM)
+        // ==============================
+        const quizData = [{
+            question: "Apa saja empat jenis ekosistem lahan basah yang telah dipelajari dalam petualangan ini?",
+            options: [
+                "Rawa, Gambut, Mangrove, dan Buatan",
+                "Gurun, Kutub, Pegunungan, dan Sabana",
+                "Laut Dalam, Gua Batu, Padang Pasir, dan Tundra",
+                "Rawa, Hutan Pinus, Steppe, dan Terumbu Karang",
+            ],
+            answer: "Rawa, Gambut, Mangrove, dan Buatan",
+        }, {
+            question: "Manakah pasangan FLORA dan FAUNA yang sama-sama berasal dari ekosistem Rawa?",
+            options: [
+                "Purun Tikus dan Kerbau Rawa",
+                "Bakau dan Bekantan",
+                "Jelutung Rawa dan Orangutan",
+                "Azolla dan Ikan Nila",
+            ],
+            answer: "Purun Tikus dan Kerbau Rawa",
+        }, {
+            question: "Manakah pasangan FLORA dan FAUNA yang sama-sama berasal dari ekosistem Gambut?",
+            options: [
+                "Ramin dan Buaya Sinyulong",
+                "Api-Api dan Kepiting Bakau",
+                "Teratai Rawa dan Ikan Gabus",
+                "Kayu Apu dan Katak Sawah",
+            ],
+            answer: "Ramin dan Buaya Sinyulong",
+        }, {
+            question: "Manakah pasangan FLORA dan FAUNA yang sama-sama berasal dari ekosistem Mangrove?",
+            options: [
+                "Pedada dan Ikan Gelodok",
+                "Pohon Galam dan Biawak Air",
+                "Meranti dan Beruang Madu",
+                "Kiambang dan Keong Mas",
+            ],
+            answer: "Pedada dan Ikan Gelodok",
+        }, {
+            question: "Manakah pasangan FLORA dan FAUNA yang sama-sama berasal dari ekosistem Buatan?",
+            options: [
+                "Genjer dan Burung Kuntul",
+                "Nipah dan Elang Bondol",
+                "Punak dan Lutung Merah",
+                "Hydrilla dan Burung Belibis",
+            ],
+            answer: "Genjer dan Burung Kuntul",
+        }, {
+            question: "Manakah deretan hewan berikut yang seluruhnya merupakan jenis IKAN dari materi lahan basah?",
+            options: [
+                "Ikan Papuyu, Ikan Gabus, Ikan Gelodok, dan Ikan Nila",
+                "Ikan Sepat Rawa, Kepiting Bakau, Keong Mas, dan Ikan Mas",
+                "Ikan Lele, Biawak Air, Musang Air, dan Ikan Papuyu",
+                "Ikan Nila, Katak Sawah, Ikan Gabus, dan Buaya Muara",
+            ],
+            answer: "Ikan Papuyu, Ikan Gabus, Ikan Gelodok, dan Ikan Nila",
+        }, {
+            question: "Manakah kelompok tumbuhan berikut yang hidup mengapung atau di perairan rawa maupun buatan?",
+            options: [
+                "Teratai Rawa, Eceng Gondok, Kayu Apu, dan Kiambang",
+                "Meranti, Belangeran, Kayu Bulan, dan Ramin",
+                "Tancang, Bakau, Api-Api, dan Rambai Padi",
+                "Pohon Galam, Jelutung Rawa, Punak, dan Nipah",
+            ],
+            answer: "Teratai Rawa, Eceng Gondok, Kayu Apu, dan Kiambang",
+        }, {
+            question: "Manakah kelompok hewan mamalia berbulu yang hidup di hutan Gambut dan Mangrove?",
+            options: [
+                "Orangutan, Lutung Merah, Beruang Madu, dan Bekantan",
+                "Kerbau Rawa, Biawak Air, Buaya Muara, dan Katak Sawah",
+                "Elang Bondol, Burung Belibis, Kingfisher, dan Burung Kuntul",
+                "Ikan Sepat Rawa, Kepiting Bakau, Keong Mas, dan Ikan Mas",
+            ],
+            answer: "Orangutan, Lutung Merah, Beruang Madu, dan Bekantan",
+        }, {
+            question: "Mengapa jika salah satu ekosistem lahan basah rusak, ekosistem lainnya juga ikut terganggu?",
+            options: [
+                "Karena semua ekosistem lahan basah saling terhubung oleh aliran air",
+                "Karena semua hewan bisa berpindah hidup ke padang pasir kering",
+                "Karena tumbuhan di hutan gambut tidak membutuhkan air sama sekali",
+                "Karena ikan-ikan di sungai bisa hidup di atas dahan pohon tinggi",
+            ],
+            answer: "Karena semua ekosistem lahan basah saling terhubung oleh aliran air",
+        }, {
+            question: "Apa pesan utama yang didapat setelah menyelesaikan perjalanan Stage 1 hingga Stage 10?",
+            options: [
+                "Menjaga kelestarian flora dan fauna lahan basah berarti menjaga kehidupan kita bersama",
+                "Kita boleh membuang sampah ke sungai asalkan tidak terlihat orang lain",
+                "Hutan gambut dan mangrove sebaiknya ditebang habis agar tidak ada hewan liar",
+                "Hanya hewan berukuran besar saja yang perlu dilindungi di Kalimantan Selatan",
+            ],
+            answer: "Menjaga kelestarian flora dan fauna lahan basah berarti menjaga kehidupan kita bersama",
+        }, ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let startTime; // Variabel waktu mulai
+
+        const questionEl = document.getElementById("question");
+        const optionsEl = document.getElementById("options");
+        const nextBtn = document.getElementById("nextBtn");
+        const resultEl = document.getElementById("result");
+
+        // Fungsi pengacak array (untuk soal maupun pilihan jawaban)
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        function loadQuestion() {
+            const current = quizData[currentQuestion];
+            questionEl.textContent = current.question;
+            optionsEl.innerHTML = "";
+            nextBtn.style.display = "none";
+
+            // Acak urutan pilihan jawaban setiap kali soal dimuat
+            const shuffledOptions = [...current.options];
+            shuffleArray(shuffledOptions);
+
+            shuffledOptions.forEach((opt) => {
+                const btn = document.createElement("button");
+                btn.textContent = opt;
+                btn.onclick = () => checkAnswer(btn, opt);
+                optionsEl.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(btn, selected) {
+            const correct = quizData[currentQuestion].answer;
+            const buttons = optionsEl.querySelectorAll("button");
+            buttons.forEach((b) => (b.disabled = true));
+            if (selected === correct) {
+                btn.classList.add("correct");
+                score++;
+            } else {
+                btn.classList.add("wrong");
+                buttons.forEach((b) => {
+                    if (b.textContent === correct) b.classList.add("correct");
+                });
+            }
+            nextBtn.style.display = "inline-block";
+        }
+
+        nextBtn.addEventListener("click", () => {
+            currentQuestion++;
+            if (currentQuestion < quizData.length) {
+                loadQuestion();
+            } else {
+                finishQuiz();
+            }
+        });
+
+        function finishQuiz() {
+            document.getElementById("quiz").style.display = "none";
+
+            // 1. Hitung durasi waktu pengerjaan
+            const endTime = new Date();
+            const durasiDetik = Math.floor((endTime - startTime) / 1000);
+
+            // Batas minimal lulus 100% (karena stage terakhir)
+            const minCorrect = Math.ceil(quizData.length / 1);
+
+            // 2. Kirim ke database (Stage 10)
+            fetch("/api/submit_quiz", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({
+                        game_name: "quiz",
+                        stage: 10,
+                        score: score,
+                        total_soal: quizData.length,
+                        time_taken: durasiDetik,
+                    }),
+                })
+                .then((response) => response.json())
+                .then((data) => {
+                    resultEl.innerHTML = `<strong>Kamu menjawab ${score}/${quizData.length} dengan benar!</strong><br>
+                                  <small>Waktu pengerjaan: ${durasiDetik} detik</small><br><br>`;
+
+                    if (data.passed) {
+                        resultEl.innerHTML += `
+                <div class="result-box success">
+                    🎉 Selamat! Kamu telah menyelesaikan semua Stage dengan sempurna dan resmi menjadi Duta Cilik Penjaga Lahan Basah! 🏅🌍
+                </div>`;
+                        setTimeout(() => {
+                            window.location.href = "{{ url_for('quiz') }}";
+                        }, 4000);
+                    } else {
+                        resultEl.innerHTML += `
+                <div class="result-box fail">
+                    😢 Kamu hanya menjawab ${score} dari ${quizData.length} dengan benar.<br>
+                    <p>Pelajari kembali materinya sebelum mencoba lagi.</p>
+                    <a href="{{ url_for('materi') }}" class="materi-btn">📖 Lihat Materi</a>
+                </div>`;
+                    }
+                })
+                .catch((error) => {
+                    console.error("Error:", error);
+                    alert("Terjadi kesalahan saat menyimpan nilai.");
+                });
+        }
+
+        function soal_lanjut() {
+            document.querySelector(".container-cerita").style.display = "none";
+            document.querySelector(".quiz-container").style.display = "block";
+            startTime = new Date(); // Catat waktu mulai di sini
+        }
+
+        // Inisialisasi awal
+        shuffleArray(quizData);
+        loadQuestion();
+    </script>
+</body>
+
+</html>

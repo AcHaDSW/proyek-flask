@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ekosistem Mangrove</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+         :root {
+            --cream: #f7f1e5;
+            --blue: #83d4ff;
+            --blue-hover: #59c1f4;
+            --blue-dark: #1689bd;
+            --blue-soft: #e4f4ff;
+            --white: #fffdf9;
+            --text: #26343d;
+            --text-soft: #708194;
+            --border: #242424;
+            --shadow: 7px 8px 0 rgba(0, 0, 0, 0.12);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: "Fredoka", sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        /* ================= BACKGROUND ================= */
+        
+        .background-decoration {
+            position: fixed;
+            border-radius: 50%;
+            background: rgba(131, 212, 255, 0.13);
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .decoration-left {
+            width: 300px;
+            height: 300px;
+            top: 180px;
+            left: -200px;
+        }
+        
+        .decoration-right {
+            width: 350px;
+            height: 350px;
+            bottom: -200px;
+            right: -180px;
+        }
+        /* ================= BACK BUTTON ================= */
+        
+        .back-ekosistem {
+            position: fixed;
+            top: 18px;
+            left: 18px;
+            width: 78px;
+            height: 78px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #ead3a8;
+            border: 4px solid #000;
+            border-radius: 50%;
+            box-shadow: 5px 7px 0 rgba(0, 0, 0, 0.18);
+            text-decoration: none;
+            cursor: pointer;
+            z-index: 99999;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+        
+        .back-ekosistem:hover {
+            background: #f5dfb6;
+            transform: translateY(-3px);
+            box-shadow: 5px 10px 0 rgba(0, 0, 0, 0.18);
+        }
+        
+        .back-ekosistem:active {
+            transform: translateY(2px);
+            box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.18);
+        }
+        
+        .back-ekosistem svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+        /* ================= HEADER ================= */
+        
+        .page-header {
+            width: 100%;
+            padding: 30px 20px 0;
+            text-align: center;
+        }
+        
+        .title-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 28px;
+            margin-bottom: 28px;
+        }
+        /* ================= JUDUL ================= */
+        
+        .page-title {
+            padding: 18px 55px;
+            background: var(--blue);
+            color: #123047;
+            border: 3px solid var(--border);
+            border-radius: 60px;
+            font-size: clamp(32px, 4vw, 48px);
+            font-weight: 700;
+            box-shadow: var(--shadow);
+            white-space: nowrap;
+            position: relative;
+            z-index: 2;
+            overflow: hidden;
+            animation: titleFloat 3.5s ease-in-out infinite;
+        }
+        
+        .page-title::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -120%;
+            width: 55%;
+            height: 200%;
+            background: linear-gradient(115deg, transparent 0%, rgba(255, 255, 255, 0.15) 30%, rgba(255, 255, 255, 0.9) 50%, rgba(255, 255, 255, 0.15) 70%, transparent 100%);
+            transform: skewX(-25deg);
+            animation: titleShine 4.5s ease-in-out infinite;
+            pointer-events: none;
+        }
+        
+        @keyframes titleFloat {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-6px);
+            }
+        }
+        
+        @keyframes titleShine {
+            0% {
+                left: -120%;
+            }
+            45%,
+            100% {
+                left: 150%;
+            }
+        }
+        /* ================= GARIS HEADER ================= */
+        
+        .title-lines {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+        
+        .title-lines span {
+            display: block;
+            width: 25px;
+            height: 7px;
+            background: #68bde8;
+            border-radius: 20px;
+        }
+        
+        .title-lines.left span:first-child {
+            transform: rotate(35deg);
+        }
+        
+        .title-lines.left span:nth-child(2) {
+            transform: rotate(0deg);
+        }
+        
+        .title-lines.left span:last-child {
+            transform: rotate(-35deg);
+        }
+        
+        .title-lines.right span:first-child {
+            transform: rotate(-35deg);
+        }
+        
+        .title-lines.right span:nth-child(2) {
+            transform: rotate(0deg);
+        }
+        
+        .title-lines.right span:last-child {
+            transform: rotate(35deg);
+        }
+        /* ================= INTRO ================= */
+        
+        .intro {
+            max-width: 1000px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 22px 35px;
+            background: var(--blue-soft);
+            border: 2px solid #b8e4ff;
+            border-radius: 35px;
+            text-align: center;
+            color: #294b60;
+            font-size: 21px;
+            line-height: 1.7;
+        }
+        
+        .intro strong {
+            color: var(--blue-dark);
+            font-weight: 700;
+        }
+        /* ================= CONTENT ================= */
+        
+        .section-content {
+            width: calc(100% - 40px);
+            max-width: 1150px;
+            margin: 65px auto 0;
+        }
+        
+        .section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .section-heading h2 {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--text);
+        }
+        
+        .section-heading p {
+            font-size: 18px;
+            color: var(--text-soft);
+            margin-top: 8px;
+        }
+        
+        .material-count {
+            padding: 12px 25px;
+            border-radius: 30px;
+            background: var(--blue-soft);
+            border: 2px solid #a8dfff;
+            color: var(--blue-dark);
+            font-size: 16px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        /* ================= MATERIAL GRID ================= */
+        
+        .material-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 30px;
+            align-items: stretch;
+        }
+        /* ================= MATERIAL CARD ================= */
+        
+        .material-card {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            height: 100%;
+            background: var(--white);
+            border: 3px solid var(--border);
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            text-decoration: none;
+            color: inherit;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .material-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 9px 15px 0 rgba(0, 0, 0, 0.13);
+        }
+        /* ================= IMAGE ================= */
+        
+        .material-image {
+            height: 300px;
+            width: 100%;
+            position: relative;
+            flex-shrink: 0;
+            overflow: hidden;
+            background: #d9effb;
+        }
+        
+        .material-image img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transition: transform 0.6s ease;
+        }
+        
+        .material-card:hover .material-image img {
+            transform: scale(1.06);
+        }
+        /* ================= WAVE ================= */
+        
+        .wave-bottom {
+            position: absolute;
+            left: 0;
+            bottom: -1px;
+            width: 100%;
+            height: 48px;
+            display: block;
+            pointer-events: none;
+        }
+        
+        .wave-bottom path {
+            fill: var(--white);
+        }
+        /* ================= CARD BODY ================= */
+        
+        .material-body {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 22px 25px 28px;
+            flex: 1;
+            min-height: 150px;
+        }
+        
+        .material-text {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .material-text h3 {
+            font-size: 35px;
+            font-weight: 700;
+            color: #26343d;
+            margin-bottom: 10px;
+        }
+        
+        .material-text p {
+            font-size: 18px;
+            color: #66727b;
+            line-height: 1.6;
+        }
+        /* ================= BUTTON ================= */
+        
+        .explore-button {
+            flex-shrink: 0;
+            min-width: 140px;
+            padding: 14px 20px;
+            background: var(--blue);
+            color: #123047;
+            border: 2px solid #222;
+            border-radius: 18px;
+            font-size: 18px;
+            font-weight: 700;
+            text-align: center;
+            transition: background 0.25s ease, transform 0.25s ease;
+        }
+        
+        .material-card:hover .explore-button {
+            background: var(--blue-hover);
+            transform: translateX(4px);
+        }
+        
+        .explore-button span {
+            display: inline-block;
+            transition: transform 0.25s ease;
+        }
+        
+        .material-card:hover .explore-button span {
+            transform: translateX(4px);
+        }
+        /* ================= BOTTOM PANEL ================= */
+        
+        .bottom-panel {
+            width: 100%;
+            max-width: 1150px;
+            margin: 50px auto 40px;
+            padding: 28px 35px;
+            background: var(--blue-soft);
+            border: 2.5px solid #8bc9eb;
+            border-radius: 35px;
+            text-align: center;
+        }
+        
+        .bottom-panel h2 {
+            font-size: 32px;
+            color: var(--blue-dark);
+            margin-bottom: 12px;
+        }
+        
+        .bottom-panel p {
+            font-size: 18px;
+            color: #456577;
+            line-height: 1.6;
+        }
+        /* ================= ANIMATION ================= */
+        
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .page-header,
+        .section-content,
+        .bottom-panel {
+            animation: fadeUp 0.7s ease both;
+        }
+        
+        .section-content {
+            animation-delay: 0.15s;
+        }
+        
+        .bottom-panel {
+            animation-delay: 0.3s;
+        }
+        /* ================= TABLET ================= */
+        
+        @media (max-width: 900px) {
+            .back-ekosistem {
+                width: 65px;
+                height: 65px;
+                top: 18px;
+                left: 18px;
+            }
+            .intro {
+                max-width: 90%;
+                font-size: 18px;
+            }
+            .section-content {
+                width: 90%;
+            }
+            .material-image {
+                height: 250px;
+            }
+            .material-body {
+                padding: 20px;
+                gap: 12px;
+            }
+            .material-text h3 {
+                font-size: 29px;
+            }
+            .material-text p {
+                font-size: 16px;
+            }
+            .explore-button {
+                min-width: 110px;
+                padding: 12px 15px;
+                font-size: 16px;
+            }
+            .bottom-panel {
+                width: 90%;
+            }
+        }
+        /* ================= MOBILE ================= */
+        
+        @media (max-width: 600px) {
+            .back-ekosistem {
+                width: 60px;
+                height: 60px;
+                top: 15px;
+                left: 15px;
+                border-width: 3px;
+            }
+            .page-header {
+                padding-top: 90px;
+            }
+            .title-wrapper {
+                gap: 12px;
+                margin-bottom: 22px;
+            }
+            .page-title {
+                font-size: 27px;
+                padding: 14px 25px;
+            }
+            .title-lines {
+                gap: 7px;
+            }
+            .title-lines span {
+                width: 16px;
+                height: 5px;
+            }
+            .intro {
+                max-width: 100%;
+                padding: 18px;
+                font-size: 16px;
+                line-height: 1.6;
+                border-radius: 25px;
+            }
+            .section-content {
+                width: calc(100% - 32px);
+                margin-top: 40px;
+            }
+            .section-heading {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            .section-heading h2 {
+                font-size: 28px;
+            }
+            .section-heading p {
+                font-size: 15px;
+            }
+            .material-count {
+                padding: 9px 18px;
+                font-size: 14px;
+            }
+            .material-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+            .material-image {
+                height: 230px;
+            }
+            .material-body {
+                padding: 20px;
+                gap: 12px;
+                min-height: 130px;
+            }
+            .material-text h3 {
+                font-size: 26px;
+                margin-bottom: 8px;
+            }
+            .material-text p {
+                font-size: 15px;
+            }
+            .explore-button {
+                min-width: 95px;
+                padding: 12px 13px;
+                font-size: 15px;
+            }
+            .bottom-panel {
+                width: calc(100% - 32px);
+                margin: 35px auto;
+                padding: 22px;
+                border-radius: 25px;
+            }
+            .bottom-panel h2 {
+                font-size: 25px;
+            }
+            .bottom-panel p {
+                font-size: 15px;
+            }
+        }
+        /* ================= SMALL MOBILE ================= */
+        
+        @media (max-width: 380px) {
+            .page-title {
+                font-size: 23px;
+                padding: 13px 18px;
+            }
+            .material-body {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .explore-button {
+                width: 100%;
+            }
+        }
+        /* ================= AKSESIBILITAS ================= */
+        
+        @media (prefers-reduced-motion: reduce) {
+            .page-title,
+            .page-title::before {
+                animation: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- BACKGROUND DECORATION -->
+    <div class="background-decoration decoration-left"></div>
+    <div class="background-decoration decoration-right"></div>
+
+    <!-- ================= BACK BUTTON ================= -->
+
+    <a href="/materi" class="back-ekosistem" aria-label="Kembali ke Materi">
+
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="50" r="24" fill="#ead3a8" stroke="#000" stroke-width="4" />
+
+            <path d="M58 50 H39 M47 41 L38 50 L47 59" fill="none" stroke="#000" stroke-width="4" stroke-linecap="round"
+                stroke-linejoin="round" />
+        </svg>
+
+    </a>
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="page-header">
+
+        <div class="title-wrapper">
+
+            <div class="title-lines left">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <h1 class="page-title">
+                Ekosistem Mangrove
+            </h1>
+
+            <div class="title-lines right">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+        </div>
+
+        <!-- DESKRIPSI -->
+        <div class="intro">
+            Mangrove merupakan ekosistem hutan yang tumbuh di wilayah pesisir, terutama pada daerah pasang surut yang dipengaruhi oleh air laut.
+            <br>
+            <strong>Ekosistem mangrove</strong> memiliki peran penting dalam melindungi pantai dan menjadi habitat bagi berbagai jenis flora serta fauna.
+        </div>
+
+    </header>
+
+    <!-- ================= PILIHAN MATERI ================= -->
+
+    <main class="section-content">
+
+        <div class="section-heading">
+
+            <div>
+                <h2>Jelajahi Kehidupan Mangrove</h2>
+                <p>Pilih materi yang ingin kamu pelajari.</p>
+            </div>
+
+            <div class="material-count">
+                2 Materi Pembelajaran
+            </div>
+
+        </div>
+
+        <!-- CARD GRID -->
+        <div class="material-grid">
+
+            <!-- ================= FLORA MANGROVE ================= -->
+
+            <a href="/flora_mangrove" class="material-card">
+
+                <div class="material-image">
+
+                    <img src="{{ url_for('static', filename='Image/bakau1.jpg') }}" alt="Tumbuhan di ekosistem mangrove" loading="lazy">
+
+                    <svg class="wave-bottom" viewBox="0 0 500 60" preserveAspectRatio="none" aria-hidden="true">
+                        <path d="M0,25 C80,65 150,0 250,25 C350,55 420,55 500,25 L500,60 L0,60 Z"></path>
+                    </svg>
+
+                </div>
+
+                <div class="material-body">
+
+                    <div class="material-text">
+                        <h3>Flora Mangrove</h3>
+                        <p>
+                            Kenali berbagai jenis tumbuhan mangrove yang mampu hidup dan beradaptasi di wilayah pesisir.
+                        </p>
+                    </div>
+
+                    <div class="explore-button">
+                        Jelajahi <span>&rarr;</span>
+                    </div>
+
+                </div>
+
+            </a>
+
+            <!-- ================= FAUNA MANGROVE ================= -->
+
+            <a href="/fauna_mangrove" class="material-card">
+
+                <div class="material-image">
+
+                    <img src="{{ url_for('static', filename='Image/ikan_gelodok1.jpg') }}" alt="Satwa di ekosistem mangrove" loading="lazy">
+
+                    <svg class="wave-bottom" viewBox="0 0 500 60" preserveAspectRatio="none" aria-hidden="true">
+                        <path d="M0,35 C80,65 150,0 250,25 C350,55 420,55 500,25 L500,60 L0,60 Z"></path>
+                    </svg>
+
+                </div>
+
+                <div class="material-body">
+
+                    <div class="material-text">
+                        <h3>Fauna Mangrove</h3>
+                        <p>
+                            Temukan berbagai jenis satwa yang menjadikan kawasan hutan mangrove sebagai habitatnya.
+                        </p>
+                    </div>
+
+                    <div class="explore-button">
+                        Jelajahi <span>&rarr;</span>
+                    </div>
+
+                </div>
+
+            </a>
+
+        </div>
+
+        <!-- ================= BOTTOM PANEL ================= -->
+
+        <section class="bottom-panel">
+
+            <h2>Ayo Mengenal Mangrove!</h2>
+
+            <p>
+                Pelajari keunikan ekosistem mangrove dan pentingnya menjaga kelestariannya sebagai pelindung wilayah pesisir serta habitat berbagai jenis flora dan fauna.
+            </p>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

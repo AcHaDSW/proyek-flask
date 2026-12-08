@@ -1,0 +1,1401 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Lutung Merah - Jelajah Gambut</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --cream: #f8f5ed;
+        --white: #ffffff;
+        --blue: #dff3fb;
+        --blue-dark: #176b91;
+        --yellow: #ffe39a;
+        --green: #327b5b;
+        --dark: #263b32;
+        --muted: #7a8b80;
+        --border: #e5e5dd;
+        --shadow: 0 8px 25px rgba(30, 45, 35, 0.08);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Poppins, sans-serif;
+        background: var(--cream);
+        color: var(--dark);
+      }
+
+      /* ================= NAVBAR ================= */
+
+      .navbar {
+        min-height: 82px;
+        padding: 12px 5%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: white;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .brand {
+        font-size: 25px;
+        font-weight: 800;
+        color: var(--blue-dark);
+        letter-spacing: -1px;
+      }
+
+      .brand small {
+        display: block;
+        font-size: 10px;
+        letter-spacing: 3px;
+        color: var(--muted);
+      }
+
+      .back-btn {
+        text-decoration: none;
+        background: var(--blue);
+        color: var(--blue-dark);
+        padding: 12px 22px;
+        border-radius: 14px;
+        font-size: 14px;
+        font-weight: 600;
+        transition: 0.25s;
+      }
+
+      .back-btn:hover {
+        background: var(--blue-dark);
+        color: white;
+        transform: translateY(-2px);
+      }
+
+      /* ================= LAYOUT ================= */
+
+      .main-container {
+        width: 92%;
+        max-width: 1600px;
+        margin: 30px auto 38px;
+        display: grid;
+        grid-template-columns: 1.05fr 1fr;
+        grid-template-areas:
+          "image material"
+          "video gallery";
+        gap: 22px;
+        align-items: stretch;
+      }
+
+      /* ================= GAMBAR UTAMA ================= */
+
+      .image-panel {
+        grid-area: image;
+        background: white;
+        padding: 14px;
+        border-radius: 22px;
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+
+      .image-wrapper {
+        position: relative;
+        overflow: hidden;
+        border-radius: 15px;
+      }
+
+      .main-image {
+        width: 100%;
+        height: 390px;
+        object-fit: cover;
+        display: block;
+        border-radius: 15px;
+        animation: lutungFloat 5s ease-in-out infinite;
+        transition:
+          transform 0.7s,
+          filter 0.7s;
+      }
+
+      @keyframes lutungFloat {
+        0%,
+        100% {
+          transform: scale(1) translateY(0);
+        }
+
+        50% {
+          transform: scale(1.015) translateY(-3px);
+        }
+      }
+
+      .image-shine {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: linear-gradient(
+          115deg,
+          transparent 20%,
+          rgba(255, 255, 255, 0.05) 35%,
+          rgba(255, 255, 255, 0.55) 50%,
+          rgba(255, 255, 255, 0.08) 65%,
+          transparent 80%
+        );
+        transform: translateX(-150%) skewX(-20deg);
+        animation: lutungShine 6s ease-in-out infinite;
+      }
+
+      @keyframes lutungShine {
+        0%,
+        15% {
+          transform: translateX(-150%) skewX(-20deg);
+        }
+
+        65%,
+        100% {
+          transform: translateX(250%) skewX(-20deg);
+        }
+      }
+
+      .image-wrapper:hover .main-image {
+        transform: scale(1.06);
+        filter: brightness(1.08) saturate(1.15);
+      }
+
+      .image-caption {
+        padding: 16px 5px 5px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .image-caption strong {
+        color: var(--blue-dark);
+        font-size: 15px;
+      }
+
+      .image-caption span {
+        color: var(--muted);
+        font-size: 11px;
+      }
+
+      /* ================= INFORMASI FAUNA ================= */
+
+      .plant-info-panel {
+        margin-top: 22px;
+        padding: 20px;
+        background: linear-gradient(145deg, #fff, #f0f8f0);
+        border: 1px solid #dce9dc;
+        border-radius: 18px;
+      }
+
+      .plant-info-title {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+
+      .plant-title-icon {
+        width: 45px;
+        height: 45px;
+        display: grid;
+        place-items: center;
+        background: #e1f2df;
+        border-radius: 14px;
+        font-size: 23px;
+      }
+
+      .plant-info-title h3 {
+        font-size: 15px;
+        color: var(--green);
+      }
+
+      .plant-info-title p {
+        font-size: 10px;
+        color: #82958a;
+        margin-top: 4px;
+      }
+
+      .plant-info-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+
+      .plant-info-card {
+        background: white;
+        border: 1px solid #e3eee2;
+        padding: 14px 10px;
+        border-radius: 14px;
+        text-align: center;
+        transition: 0.3s;
+      }
+
+      .plant-info-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(50, 123, 91, 0.12);
+      }
+
+      .plant-icon {
+        font-size: 24px;
+        margin-bottom: 8px;
+      }
+
+      .plant-info-card h4 {
+        font-size: 11px;
+        color: var(--green);
+        margin-bottom: 7px;
+      }
+
+      .plant-info-card p {
+        font-size: 10px;
+        line-height: 1.7;
+        color: #75877a;
+      }
+
+      .plant-quote {
+        margin-top: 15px;
+        background: #e5f3e5;
+        border-radius: 12px;
+        padding: 13px;
+        color: var(--green);
+        font-size: 11px;
+        line-height: 1.8;
+      }
+
+      /* ================= MATERI ================= */
+
+      .material-panel {
+        grid-area: material;
+        background: #fffdf7;
+        padding: 30px;
+        border-radius: 22px;
+        border: 1px solid #eee5ce;
+        box-shadow: var(--shadow);
+      }
+
+      .material-label {
+        display: inline-block;
+        background: var(--yellow);
+        color: #79530a;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 8px 15px;
+        border-radius: 20px;
+        margin-bottom: 15px;
+      }
+
+      .material-panel h2 {
+        font-size: 27px;
+        color: #51402a;
+        margin-bottom: 18px;
+      }
+
+      .material-text {
+        font-size: 14px;
+        line-height: 1.9;
+        color: #75664f;
+        text-align: justify;
+        max-height: 275px;
+        overflow: hidden;
+        transition: max-height 0.4s;
+      }
+
+      .material-text.expanded {
+        max-height: 3000px;
+      }
+
+      .material-text p {
+        margin-bottom: 14px;
+      }
+
+      .material-text a,
+      .reference-box a {
+        color: var(--blue-dark);
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .read-more {
+        margin-top: 18px;
+        border: none;
+        background: #f6d78b;
+        padding: 11px 20px;
+        border-radius: 10px;
+        color: #644500;
+        font-weight: 600;
+        font-size: 12px;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+
+      .read-more:hover {
+        background: #f2c85f;
+        transform: translateY(-2px);
+      }
+
+      /* ================= REFERENSI ================= */
+
+      .reference-box {
+        margin-top: 20px;
+        padding: 15px;
+        background: #eef7f0;
+        border: 1px solid #d5e9d9;
+        border-radius: 14px;
+      }
+
+      .reference-box h3 {
+        color: var(--green);
+        font-size: 14px;
+        margin-bottom: 10px;
+      }
+
+      .reference-box ol {
+        padding-left: 20px;
+      }
+
+      .reference-box li {
+        margin-bottom: 9px;
+        font-size: 11px;
+        line-height: 1.7;
+        color: #5e7666;
+      }
+
+      /* ================= VIDEO ================= */
+
+      .video-panel {
+        grid-area: video;
+        background: linear-gradient(145deg, #e4f6fc, #d6eef8);
+        border: 1px solid #c5e8f6;
+        border-radius: 22px;
+        padding: 22px;
+        box-shadow: var(--shadow);
+      }
+
+      .panel-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+
+      .panel-heading h3 {
+        font-size: 20px;
+        color: var(--blue-dark);
+      }
+
+      .panel-heading span {
+        font-size: 11px;
+        color: #56869c;
+      }
+
+      .video-thumbnail {
+        position: relative;
+        width: 100%;
+        height: 270px;
+        overflow: hidden;
+        border: none;
+        padding: 0;
+        border-radius: 16px;
+        cursor: pointer;
+        background: #b7dce9;
+      }
+
+      .video-thumbnail img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.6s;
+      }
+
+      .video-thumbnail:hover img {
+        transform: scale(1.06);
+      }
+
+      .video-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(transparent, rgba(0, 0, 0, 0.55));
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        color: white;
+      }
+
+      .play-button {
+        width: 65px;
+        height: 65px;
+        display: grid;
+        place-items: center;
+        background: white;
+        color: var(--blue-dark);
+        border-radius: 50%;
+        font-size: 25px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        transition: 0.3s;
+      }
+
+      .video-thumbnail:hover .play-button {
+        transform: scale(1.12);
+      }
+
+      .video-title-overlay {
+        font-size: 15px;
+        font-weight: 700;
+      }
+
+      .video-description {
+        font-size: 12px;
+        color: #50798b;
+        line-height: 1.8;
+        margin-top: 15px;
+      }
+
+      .learning-title {
+        margin-top: 20px;
+        margin-bottom: 12px;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--blue-dark);
+      }
+
+      .learning-cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+
+      .learning-card {
+        background: rgba(255, 255, 255, 0.7);
+        border: 1px solid #c9e8f4;
+        padding: 12px;
+        border-radius: 13px;
+        text-align: center;
+        transition: 0.3s;
+      }
+
+      .learning-card:hover {
+        transform: translateY(-4px);
+        background: white;
+      }
+
+      .learning-icon {
+        font-size: 22px;
+        margin-bottom: 7px;
+      }
+
+      .learning-card h4 {
+        font-size: 11px;
+        color: var(--blue-dark);
+        margin-bottom: 5px;
+      }
+
+      .learning-card p {
+        font-size: 9px;
+        line-height: 1.6;
+        color: #6b8c9c;
+      }
+
+      .learning-note {
+        margin-top: 15px;
+        padding: 13px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.6);
+        color: #53798a;
+        font-size: 11px;
+        line-height: 1.8;
+      }
+
+      /* ================= GALERI ================= */
+
+      .gallery-panel {
+        grid-area: gallery;
+        background: white;
+        padding: 22px;
+        border-radius: 22px;
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+      }
+
+      .gallery-panel .panel-heading h3 {
+        color: var(--green);
+      }
+
+      .gallery-panel .panel-heading span {
+        color: var(--muted);
+      }
+
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 13px;
+      }
+
+      .gallery-item {
+        position: relative;
+        overflow: hidden;
+        padding: 0;
+        border: 1px solid #dce8df;
+        border-radius: 15px;
+        background: #f5f5ef;
+        cursor: pointer;
+        text-align: left;
+        transform: translateY(0);
+        transition:
+          transform 0.4s ease,
+          box-shadow 0.4s ease,
+          border-color 0.4s ease;
+      }
+
+      .gallery-item img {
+        width: 100%;
+        height: 155px;
+        display: block;
+        object-fit: cover;
+        transition:
+          transform 0.7s ease,
+          filter 0.5s ease;
+      }
+
+      .gallery-item::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        pointer-events: none;
+        background: linear-gradient(
+          115deg,
+          transparent 15%,
+          rgba(255, 255, 255, 0.05) 30%,
+          rgba(255, 255, 255, 0.75) 50%,
+          rgba(255, 255, 255, 0.1) 65%,
+          transparent 85%
+        );
+        transform: translateX(-150%) skewX(-20deg);
+        animation: galleryShine 5.5s ease-in-out infinite;
+      }
+
+      .gallery-item:nth-child(2)::before {
+        animation-delay: 1.2s;
+      }
+
+      .gallery-item:nth-child(3)::before {
+        animation-delay: 2.4s;
+      }
+
+      .gallery-item:nth-child(4)::before {
+        animation-delay: 3.6s;
+      }
+
+      @keyframes galleryShine {
+        0%,
+        15% {
+          transform: translateX(-150%) skewX(-20deg);
+        }
+
+        65%,
+        100% {
+          transform: translateX(250%) skewX(-20deg);
+        }
+      }
+
+      .gallery-item:hover {
+        transform: translateY(-8px) scale(1.02);
+        border-color: #b8e6c7;
+        box-shadow:
+          0 0 8px rgba(105, 255, 160, 0.35),
+          0 0 18px rgba(105, 255, 160, 0.25),
+          0 10px 25px rgba(46, 125, 78, 0.2);
+      }
+
+      .gallery-item:hover img {
+        transform: scale(1.12);
+        filter: brightness(1.12) saturate(1.2);
+      }
+
+      .gallery-item::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border: 2px solid transparent;
+        border-radius: 15px;
+        pointer-events: none;
+        transition: 0.4s;
+      }
+
+      .gallery-item:hover::after {
+        border-color: rgba(130, 255, 180, 0.7);
+        box-shadow: inset 0 0 15px rgba(130, 255, 180, 0.2);
+      }
+
+      .gallery-item span {
+        display: block;
+        position: relative;
+        z-index: 3;
+        background: white;
+        padding: 10px 12px;
+        font-size: 11px;
+        font-weight: 600;
+        color: #53665a;
+      }
+      /* ================= FAKTA ================= */
+
+      .fact-box {
+        margin-top: 22px;
+        padding: 18px;
+        background: #f0f8ef;
+        border: 1px solid #d9ead7;
+        border-radius: 15px;
+      }
+
+      .fact-box h4 {
+        color: var(--green);
+        font-size: 13px;
+        margin-bottom: 10px;
+      }
+
+      .fact-box p {
+        color: #6c806e;
+        font-size: 12px;
+        line-height: 1.8;
+        transition: opacity 0.3s;
+      }
+
+      .fact-button {
+        margin-top: 12px;
+        border: none;
+        background: #d8ecd5;
+        color: var(--green);
+        padding: 9px 15px;
+        border-radius: 9px;
+        font-size: 10px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+
+      .fact-button:hover {
+        background: var(--green);
+        color: white;
+      }
+
+      /* ================= FOOTER ================= */
+
+      .footer {
+        background: #e7eee5;
+        padding: 22px 5%;
+        text-align: center;
+        color: #7b8c7d;
+        font-size: 11px;
+      }
+
+      /* ================= MODAL ================= */
+
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: none;
+        justify-content: center;
+        align-items: center;
+        padding: 25px;
+        background: rgba(15, 25, 18, 0.85);
+        backdrop-filter: blur(5px);
+      }
+
+      .modal-backdrop.active {
+        display: flex;
+      }
+
+      .modal-box {
+        position: relative;
+        width: 100%;
+        max-width: 1000px;
+        background: #101a14;
+        border-radius: 18px;
+        overflow: hidden;
+      }
+
+      .modal-close {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        width: 40px;
+        height: 40px;
+        background: white;
+        color: var(--dark);
+        border: none;
+        border-radius: 10px;
+        font-size: 23px;
+        cursor: pointer;
+        z-index: 5;
+      }
+
+      .modal-media {
+        width: 100%;
+        height: min(75vh, 650px);
+        display: block;
+        object-fit: contain;
+        border: none;
+        background: #101a14;
+      }
+
+      .modal-navigation {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        border: none;
+        background: white;
+        color: var(--dark);
+        font-size: 24px;
+        cursor: pointer;
+      }
+
+      .modal-prev {
+        left: 15px;
+      }
+
+      .modal-next {
+        right: 15px;
+      }
+
+      /* ================= RESPONSIVE ================= */
+
+      @media (max-width: 1000px) {
+        .main-container {
+          grid-template-columns: 1fr 1fr;
+          gap: 15px;
+        }
+
+        .main-image {
+          height: 300px;
+        }
+
+        .material-panel {
+          padding: 22px;
+        }
+
+        .material-panel h2 {
+          font-size: 21px;
+        }
+
+        .video-thumbnail {
+          height: 220px;
+        }
+
+        .gallery-item img {
+          height: 125px;
+        }
+      }
+
+      @media (max-width: 650px) {
+        .navbar {
+          min-height: 68px;
+          padding: 10px 4%;
+        }
+
+        .brand {
+          font-size: 19px;
+        }
+
+        .brand small {
+          font-size: 8px;
+          letter-spacing: 2px;
+        }
+
+        .back-btn {
+          padding: 9px 13px;
+          font-size: 11px;
+        }
+
+        .main-container {
+          width: 94%;
+          margin-top: 18px;
+          grid-template-columns: 1fr;
+          grid-template-areas:
+            "image"
+            "material"
+            "video"
+            "gallery";
+          gap: 14px;
+        }
+
+        .main-image {
+          height: 260px;
+        }
+
+        .material-panel {
+          padding: 22px;
+        }
+
+        .material-text {
+          max-height: 260px;
+          font-size: 12px;
+        }
+
+        .video-panel,
+        .gallery-panel {
+          padding: 17px;
+        }
+
+        .video-thumbnail {
+          height: 220px;
+        }
+
+        .learning-cards {
+          grid-template-columns: repeat(3, 1fr);
+        }
+
+        .learning-card {
+          min-height: 105px;
+        }
+
+        .gallery-item img {
+          height: 125px;
+        }
+
+        .plant-info-panel {
+          padding: 15px;
+        }
+
+        .plant-info-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .plant-info-card {
+          display: flex;
+          align-items: center;
+          text-align: left;
+          gap: 12px;
+        }
+
+        .plant-icon {
+          margin: 0;
+          flex-shrink: 0;
+        }
+
+        .gallery-item:hover {
+          transform: translateY(-4px);
+        }
+      }
+
+      @media (max-width: 390px) {
+        .learning-cards {
+          grid-template-columns: 1fr;
+        }
+
+        .learning-card {
+          min-height: auto;
+          display: flex;
+          align-items: center;
+          text-align: left;
+          gap: 10px;
+          padding: 10px;
+        }
+
+        .learning-icon {
+          margin: 0;
+          flex-shrink: 0;
+        }
+
+        .gallery-grid {
+          gap: 9px;
+        }
+
+        .gallery-item img {
+          height: 105px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .main-image,
+        .image-shine,
+        .gallery-item::before {
+          animation: none !important;
+        }
+
+        *,
+        *::before,
+        *::after {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- NAVBAR -->
+    <header class="navbar">
+      <div class="brand">
+        JELAJAH GAMBUT
+        <small>MEDIA EDUKASI LINGKUNGAN</small>
+      </div>
+
+      <a href="{{ url_for('fauna_gambut') }}" class="back-btn"> Kembali </a>
+    </header>
+
+    <main class="main-container">
+      <!-- GAMBAR UTAMA -->
+      <section class="image-panel">
+        <div class="image-wrapper">
+          <img
+            src="{{ url_for('static', filename='Image/lutung_merah.jpg') }}"
+            alt="Lutung Merah"
+            class="main-image"
+          />
+          <div class="image-shine"></div>
+        </div>
+
+        <div class="image-caption">
+          <strong>Gambar Lutung Merah</strong>
+          <span>Primata khas hutan Kalimantan</span>
+        </div>
+
+        <!-- INFORMASI -->
+        <div class="plant-info-panel">
+          <div class="plant-info-title">
+            <span class="plant-title-icon">🐒</span>
+            <div>
+              <h3>Kenali Lutung Merah Lebih Dekat</h3>
+              <p>Jelajahi keunikan primata hutan rawa</p>
+            </div>
+          </div>
+
+          <div class="plant-info-grid">
+            <div class="plant-info-card">
+              <div class="plant-icon">🐒</div>
+              <h4>Ciri Lutung Merah</h4>
+              <p>
+                Berbulu kemerahan, berekor panjang, dan memiliki wajah kebiruan.
+              </p>
+            </div>
+
+            <div class="plant-info-card">
+              <div class="plant-icon">🌳</div>
+              <h4>Habitat</h4>
+              <p>Hidup di hutan tropis, hutan rawa, dan hutan gambut.</p>
+            </div>
+
+            <div class="plant-info-card">
+              <div class="plant-icon">🍃</div>
+              <h4>Makanan</h4>
+              <p>Memakan daun muda, biji-bijian, buah, dan bunga.</p>
+            </div>
+          </div>
+
+          <div class="plant-quote">
+            ✨ Kenali Lutung Merah, cintai rawa, dan jaga alam Kalimantan!
+          </div>
+        </div>
+      </section>
+
+      <!-- MATERI -->
+      <section class="material-panel">
+        <span class="material-label">MATERI EDUKASI</span>
+        <h2>Mengenal Lutung Merah</h2>
+
+        <div class="material-text" id="materialText">
+          <p>
+            Lutung Merah (<i>Presbytis rubicunda</i>) merupakan primata yang
+            berasal dari Kalimantan dan Pulau Karimata. Satwa ini dikenal dengan
+            warna bulunya yang kemerahan serta ekornya yang panjang.
+          </p>
+
+          <p>
+            Lutung Merah termasuk kelompok primata pemakan daun atau leaf
+            monkey. Satwa ini banyak menghabiskan waktunya di atas pepohonan dan
+            aktif pada siang hari. Lutung Merah dapat ditemukan di hutan primer,
+            hutan sekunder, hutan rawa, dan hutan gambut.
+          </p>
+
+          <p>
+            Salah satu ciri khas Lutung Merah adalah warna tubuhnya yang merah
+            kecokelatan hingga merah marun. Bagian wajahnya memiliki warna
+            kebiruan atau gelap, sedangkan ekornya panjang dan membantu menjaga
+            keseimbangan ketika bergerak di antara cabang-cabang pohon.
+          </p>
+
+          <p>
+            Lutung Merah hidup secara berkelompok. Kelompoknya biasanya terdiri
+            atas beberapa individu dengan satu jantan dewasa serta betina dan
+            anak-anaknya. Mereka melakukan aktivitas seperti mencari makanan,
+            beristirahat, dan bergerak bersama di dalam hutan.
+          </p>
+
+          <p>
+            Makanan utama Lutung Merah adalah daun muda, biji-bijian, buah,
+            bunga, dan bagian tumbuhan lainnya. Satwa ini memiliki sistem
+            pencernaan khusus yang membantu mengolah makanan berupa dedaunan.
+          </p>
+
+          <p>
+            Lutung Merah memiliki peran penting dalam ekosistem hutan. Ketika
+            memakan buah dan biji-bijian, satwa ini dapat membantu penyebaran
+            biji melalui aktivitasnya, sehingga mendukung regenerasi tumbuhan
+            dan pertumbuhan hutan secara alami.
+          </p>
+
+          <p>
+            Hutan rawa gambut merupakan salah satu habitat penting bagi Lutung
+            Merah. Lingkungan ini menyediakan pepohonan, tempat berlindung,
+            serta sumber makanan yang dibutuhkan untuk bertahan hidup.
+          </p>
+
+          <p>
+            Lutung Merah menghadapi ancaman berupa kerusakan habitat, pembukaan
+            hutan, kebakaran hutan, perburuan, dan perdagangan satwa liar.
+            Kerusakan hutan dapat mengurangi ketersediaan makanan serta tempat
+            tinggal bagi kelompok Lutung Merah.
+          </p>
+
+          <p>
+            Lutung Merah termasuk satwa yang dilindungi di Indonesia dan
+            memiliki status konservasi Vulnerable atau Rentan. Oleh karena itu,
+            menjaga hutan rawa gambut dan menghentikan perburuan merupakan
+            langkah penting untuk melestarikannya.
+          </p>
+
+          <p>
+            Dengan mengenal Lutung Merah, kita dapat memahami keanekaragaman
+            primata Kalimantan serta pentingnya menjaga ekosistem hutan agar
+            tetap menjadi habitat bagi berbagai satwa liar.
+          </p>
+        </div>
+
+        <button class="read-more" id="readMore">Baca Selengkapnya</button>
+
+        <!-- REFERENSI -->
+        <div class="reference-box">
+          <h3>Referensi Materi</h3>
+          <ol>
+            <li>
+              IUCN.
+              <i>Asian Langurs (Presbytis)</i>.
+              <a
+                href="https://portals.iucn.org/library/sites/library/files/documents/2024-025-En.pdf"
+                target="_blank"
+                rel="noopener"
+                >IUCN Library</a
+              >
+            </li>
+
+            <li>
+              CIFOR-ICRAF. Fauna pada Ekosistem Lahan Gambut di Kalimantan
+              Barat.
+              <a
+                href="https://www.cifor-icraf.org/"
+                target="_blank"
+                rel="noopener"
+                >CIFOR-ICRAF</a
+              >
+            </li>
+
+            <li>
+              Sarawak Forestry Department. Maroon Langur (<i
+                >Presbytis rubicunda</i
+              >).
+              <a
+                href="https://forestry.sarawak.gov.my/web/subpage/webpage_view/818"
+                target="_blank"
+                rel="noopener"
+                >Sarawak Forestry Department</a
+              >
+            </li>
+
+            <li>
+              Centre for Orangutan Protection. Menjaga Populasi Lutung Merah.
+              <a
+                href="https://orangutanprotection.com/2021/09/menjaga-populasi-lutung-merah-dengan-moratorium/"
+                target="_blank"
+                rel="noopener"
+                >Orangutan Protection</a
+              >
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- VIDEO -->
+      <section class="video-panel">
+        <div class="panel-heading">
+          <h3>Video Edukasi</h3>
+          <span>PEMBELAJARAN</span>
+        </div>
+
+        <button class="video-thumbnail" id="openVideo">
+          <img
+            src="{{ url_for('static', filename='Image/thumbnail_lutung_merah.jpeg') }}"
+            alt="Thumbnail video Lutung Merah"
+          />
+
+          <div class="video-overlay">
+            <span class="play-button">▶</span>
+            <span class="video-title-overlay">Video Lutung Merah</span>
+          </div>
+        </button>
+
+        <p class="video-description">
+          Saksikan video edukasi mengenai Lutung Merah, karakteristiknya,
+          habitat hutan gambut, makanan, serta perannya dalam ekosistem.
+        </p>
+
+        <div class="learning-title">✦ Setelah menonton, kenali juga:</div>
+
+        <div class="learning-cards">
+          <article class="learning-card">
+            <div class="learning-icon">🐒</div>
+            <div>
+              <h4>Mengenal Lutung</h4>
+              <p>Ciri dan karakteristik primata.</p>
+            </div>
+          </article>
+
+          <article class="learning-card">
+            <div class="learning-icon">🌳</div>
+            <div>
+              <h4>Habitat Hutan</h4>
+              <p>Tempat hidup Lutung Merah.</p>
+            </div>
+          </article>
+
+          <article class="learning-card">
+            <div class="learning-icon">🌱</div>
+            <div>
+              <h4>Pelestarian</h4>
+              <p>Menjaga habitat satwa liar.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="learning-note">
+          <strong>Info pembelajaran:</strong>
+          Lutung Merah merupakan primata pemakan tumbuhan yang hidup di hutan
+          Kalimantan dan berperan membantu penyebaran biji serta regenerasi
+          alami hutan.
+        </div>
+      </section>
+
+      <!-- GALERI FOTO -->
+      <section class="gallery-panel">
+        <div class="panel-heading">
+          <h3>Galeri Foto</h3>
+          <span>4 FOTO</span>
+        </div>
+
+        <div class="gallery-grid">
+          <button class="gallery-item" data-index="0">
+            <img
+              src="{{ url_for('static', filename='Image/lutung_merah1.jpg') }}"
+              alt="Lutung Merah"
+            />
+            <span>Gambar 1 - Lutung Merah</span>
+          </button>
+
+          <button class="gallery-item" data-index="1">
+            <img
+              src="{{ url_for('static', filename='Image/lutung_merah2.jpg') }}"
+              alt="Lutung Merah di habitatnya"
+            />
+            <span>Gambar 2 - Lutung Merah</span>
+          </button>
+
+          <button class="gallery-item" data-index="2">
+            <img
+              src="{{ url_for('static', filename='Image/lutung_merah3.jpg') }}"
+              alt="Lutung Merah di pepohonan"
+            />
+            <span>Gambar 3 - Lutung Merah</span>
+          </button>
+
+          <button class="gallery-item" data-index="3">
+            <img
+              src="{{ url_for('static', filename='Image/lutung_merah4.jpg') }}"
+              alt="Lutung Merah di hutan"
+            />
+            <span>Gambar 4 - Lutung Merah</span>
+          </button>
+        </div>
+
+        <!-- FAKTA -->
+        <div class="fact-box">
+          <h4>✦ Tahukah Kamu?</h4>
+
+          <p id="factText">
+            Lutung Merah memiliki bulu berwarna kemerahan dan wajah kebiruan.
+          </p>
+
+          <button class="fact-button" id="newFact">Fakta Berikutnya</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      Jelajah Gambut — Media Edukasi Ekosistem Gambut
+    </footer>
+
+    <!-- MODAL -->
+    <div class="modal-backdrop" id="modalBackdrop">
+      <div class="modal-box">
+        <button class="modal-close" id="modalClose">×</button>
+        <div id="modalContent"></div>
+      </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+      /* ================= BACA SELENGKAPNYA ================= */
+
+      const materialText = document.getElementById("materialText");
+      const readMore = document.getElementById("readMore");
+
+      readMore.addEventListener("click", function () {
+        const expanded = materialText.classList.toggle("expanded");
+
+        materialText.style.maxHeight = expanded ? "3000px" : "275px";
+
+        readMore.textContent = expanded
+          ? "Tampilkan Lebih Sedikit"
+          : "Baca Selengkapnya";
+      });
+
+      /* ================= MODAL ================= */
+
+      const backdrop = document.getElementById("modalBackdrop");
+      const modalContent = document.getElementById("modalContent");
+
+      function openModal(content) {
+        modalContent.innerHTML = content;
+        backdrop.classList.add("active");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeModal() {
+        backdrop.classList.remove("active");
+        modalContent.innerHTML = "";
+        document.body.style.overflow = "";
+      }
+
+      document
+        .getElementById("modalClose")
+        .addEventListener("click", closeModal);
+
+      backdrop.addEventListener("click", function (event) {
+        if (event.target === backdrop) {
+          closeModal();
+        }
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+          closeModal();
+        }
+      });
+
+      /* ================= VIDEO ================= */
+
+      document
+        .getElementById("openVideo")
+        .addEventListener("click", function () {
+          openModal(`
+                    <iframe
+                        class="modal-media"
+                        src="https://www.youtube.com/embed/GaOC4a7nWCo?autoplay=1"
+                        title="Video Edukasi Lutung Merah"
+                        allow="autoplay; encrypted-media; picture-in-picture"
+                        allowfullscreen>
+                    </iframe>
+                `);
+        });
+
+      /* ================= GALERI FOTO ================= */
+
+      const galleryItems = document.querySelectorAll(".gallery-item");
+
+      const images = Array.from(galleryItems).map(function (item) {
+        return item.querySelector("img").src;
+      });
+
+      let currentIndex = 0;
+
+      function showImage(index) {
+        currentIndex = index;
+
+        openModal(`
+                <img
+                    class="modal-media"
+                    src="${images[index]}"
+                    alt="Foto galeri Lutung Merah">
+
+                <button
+                    class="modal-navigation modal-prev"
+                    id="prevImage">‹</button>
+
+                <button
+                    class="modal-navigation modal-next"
+                    id="nextImage">›</button>
+            `);
+
+        document.getElementById("prevImage").onclick = function () {
+          showImage((currentIndex - 1 + images.length) % images.length);
+        };
+
+        document.getElementById("nextImage").onclick = function () {
+          showImage((currentIndex + 1) % images.length);
+        };
+      }
+
+      galleryItems.forEach(function (item, index) {
+        item.addEventListener("click", function () {
+          showImage(index);
+        });
+      });
+
+      /* ================= FAKTA MENARIK ================= */
+
+      const facts = [
+        "Lutung Merah memiliki bulu berwarna kemerahan hingga merah marun.",
+        "Nama ilmiah Lutung Merah adalah Presbytis rubicunda.",
+        "Lutung Merah merupakan primata khas Kalimantan.",
+        "Lutung Merah memiliki ekor panjang untuk membantu keseimbangan.",
+        "Lutung Merah banyak menghabiskan waktunya di atas pepohonan.",
+        "Makanan utama Lutung Merah adalah daun muda dan biji-bijian.",
+        "Lutung Merah hidup dalam kelompok.",
+        "Lutung Merah dapat ditemukan di hutan rawa gambut.",
+        "Lutung Merah membantu penyebaran biji tumbuhan di hutan.",
+        "Lutung Merah menghadapi ancaman akibat kerusakan habitat.",
+      ];
+
+      let factIndex = 0;
+
+      const factText = document.getElementById("factText");
+
+      document.getElementById("newFact").addEventListener("click", function () {
+        factIndex = (factIndex + 1) % facts.length;
+
+        factText.style.opacity = 0;
+
+        setTimeout(function () {
+          factText.textContent = facts[factIndex];
+          factText.style.opacity = 1;
+        }, 150);
+      });
+    </script>
+  </body>
+</html>

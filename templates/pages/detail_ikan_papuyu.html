@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ikan Papuyu - Jelajah Rawa</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --cream: #f8f5ed;
+            --white: #ffffff;
+            --blue: #dff3fb;
+            --blue-dark: #176b91;
+            --yellow: #ffe39a;
+            --green: #327b5b;
+            --dark: #263b32;
+            --muted: #7a8b80;
+            --border: #e5e5dd;
+            --shadow: 0 8px 25px rgba(30, 45, 35, .08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Poppins, sans-serif;
+            background: var(--cream);
+            color: var(--dark);
+        }
+
+        .navbar {
+            min-height: 82px;
+            padding: 12px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .brand {
+            font-size: 25px;
+            font-weight: 800;
+            color: var(--blue-dark);
+            letter-spacing: -1px;
+        }
+
+        .brand small {
+            display: block;
+            font-size: 10px;
+            letter-spacing: 3px;
+            color: var(--muted);
+        }
+
+        .back-btn {
+            text-decoration: none;
+            background: var(--blue);
+            color: var(--blue-dark);
+            padding: 12px 22px;
+            border-radius: 14px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: .25s;
+        }
+
+        .back-btn:hover {
+            background: var(--blue-dark);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .main-container {
+            width: 92%;
+            max-width: 1600px;
+            margin: 30px auto 38px;
+            display: grid;
+            grid-template-columns: 1.05fr 1fr;
+            grid-template-areas:
+                "image material"
+                "video gallery";
+            gap: 22px;
+            align-items: stretch;
+        }
+
+        .image-panel {
+            grid-area: image;
+            background: white;
+            padding: 14px;
+            border-radius: 22px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .image-wrapper {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+        }
+
+        .main-image {
+            width: 100%;
+            height: 390px;
+            object-fit: cover;
+            display: block;
+            border-radius: 15px;
+            animation: papuyuFloat 5s ease-in-out infinite;
+            transition: transform .7s, filter .7s;
+        }
+
+        @keyframes papuyuFloat {
+
+            0%,
+            100% {
+                transform: scale(1) translateY(0);
+            }
+
+            50% {
+                transform: scale(1.015) translateY(-3px);
+            }
+        }
+
+        .image-shine {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: linear-gradient(115deg,
+                    transparent 20%,
+                    rgba(255, 255, 255, .05) 35%,
+                    rgba(255, 255, 255, .55) 50%,
+                    rgba(255, 255, 255, .08) 65%,
+                    transparent 80%);
+            transform: translateX(-150%) skewX(-20deg);
+            animation: papuyuShine 6s ease-in-out infinite;
+        }
+
+        @keyframes papuyuShine {
+
+            0%,
+            15% {
+                transform: translateX(-150%) skewX(-20deg);
+            }
+
+            65%,
+            100% {
+                transform: translateX(250%) skewX(-20deg);
+            }
+        }
+
+        .image-wrapper:hover .main-image {
+            transform: scale(1.06);
+            filter: brightness(1.08) saturate(1.15);
+        }
+
+        .image-caption {
+            padding: 16px 5px 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .image-caption strong {
+            color: var(--blue-dark);
+            font-size: 15px;
+        }
+
+        .image-caption span {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .plant-info-panel {
+            margin-top: 22px;
+            padding: 20px;
+            background: linear-gradient(145deg, #fff, #f0f8f0);
+            border: 1px solid #dce9dc;
+            border-radius: 18px;
+        }
+
+        .plant-info-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .plant-title-icon {
+            width: 45px;
+            height: 45px;
+            display: grid;
+            place-items: center;
+            background: #e1f2df;
+            border-radius: 14px;
+            font-size: 23px;
+        }
+
+        .plant-info-title h3 {
+            font-size: 15px;
+            color: var(--green);
+        }
+
+        .plant-info-title p {
+            font-size: 10px;
+            color: #82958a;
+            margin-top: 4px;
+        }
+
+        .plant-info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .plant-info-card {
+            background: white;
+            border: 1px solid #e3eee2;
+            padding: 14px 10px;
+            border-radius: 14px;
+            text-align: center;
+            transition: .3s;
+        }
+
+        .plant-info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(50, 123, 91, .12);
+        }
+
+        .plant-icon {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .plant-info-card h4 {
+            font-size: 11px;
+            color: var(--green);
+            margin-bottom: 7px;
+        }
+
+        .plant-info-card p {
+            font-size: 10px;
+            line-height: 1.7;
+            color: #75877a;
+        }
+
+        .plant-quote {
+            margin-top: 15px;
+            background: #e5f3e5;
+            border-radius: 12px;
+            padding: 13px;
+            color: var(--green);
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        .material-panel {
+            grid-area: material;
+            background: #fffdf7;
+            padding: 30px;
+            border-radius: 22px;
+            border: 1px solid #eee5ce;
+            box-shadow: var(--shadow);
+        }
+
+        .material-label {
+            display: inline-block;
+            background: var(--yellow);
+            color: #79530a;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 8px 15px;
+            border-radius: 20px;
+            margin-bottom: 15px;
+        }
+
+        .material-panel h2 {
+            font-size: 27px;
+            color: #51402a;
+            margin-bottom: 18px;
+        }
+
+        .material-text {
+            font-size: 14px;
+            line-height: 1.9;
+            color: #75664f;
+            text-align: justify;
+            max-height: 275px;
+            overflow: hidden;
+            transition: max-height .4s;
+        }
+
+        .material-text.expanded {
+            max-height: 3000px;
+        }
+
+        .material-text p {
+            margin-bottom: 14px;
+        }
+
+        .material-text a,
+        .reference-box a {
+            color: var(--blue-dark);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .read-more {
+            margin-top: 18px;
+            border: none;
+            background: #f6d78b;
+            padding: 11px 20px;
+            border-radius: 10px;
+            color: #644500;
+            font-weight: 600;
+            font-size: 12px;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .read-more:hover {
+            background: #f2c85f;
+            transform: translateY(-2px);
+        }
+
+        .reference-box {
+            margin-top: 20px;
+            padding: 15px;
+            background: #eef7f0;
+            border: 1px solid #d5e9d9;
+            border-radius: 14px;
+        }
+
+        .reference-box h3 {
+            color: var(--green);
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .reference-box ol {
+            padding-left: 20px;
+        }
+
+        .reference-box li {
+            margin-bottom: 9px;
+            font-size: 11px;
+            line-height: 1.7;
+            color: #5e7666;
+        }
+
+        .video-panel {
+            grid-area: video;
+            background: linear-gradient(145deg, #e4f6fc, #d6eef8);
+            border: 1px solid #c5e8f6;
+            border-radius: 22px;
+            padding: 22px;
+            box-shadow: var(--shadow);
+        }
+
+        .panel-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .panel-heading h3 {
+            font-size: 20px;
+            color: var(--blue-dark);
+        }
+
+        .panel-heading span {
+            font-size: 11px;
+            color: #56869c;
+        }
+
+        .video-thumbnail {
+            position: relative;
+            width: 100%;
+            height: 270px;
+            overflow: hidden;
+            border: none;
+            padding: 0;
+            border-radius: 16px;
+            cursor: pointer;
+            background: #b7dce9;
+        }
+
+        .video-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform .6s;
+        }
+
+        .video-thumbnail:hover img {
+            transform: scale(1.06);
+        }
+
+        .video-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, .55));
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            color: white;
+        }
+
+        .play-button {
+            width: 65px;
+            height: 65px;
+            display: grid;
+            place-items: center;
+            background: white;
+            color: var(--blue-dark);
+            border-radius: 50%;
+            font-size: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, .2);
+            transition: .3s;
+        }
+
+        .video-thumbnail:hover .play-button {
+            transform: scale(1.12);
+        }
+
+        .video-title-overlay {
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .video-description {
+            font-size: 12px;
+            color: #50798b;
+            line-height: 1.8;
+            margin-top: 15px;
+        }
+
+        .learning-title {
+            margin-top: 20px;
+            margin-bottom: 12px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--blue-dark);
+        }
+
+        .learning-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .learning-card {
+            background: rgba(255, 255, 255, .7);
+            border: 1px solid #c9e8f4;
+            padding: 12px;
+            border-radius: 13px;
+            text-align: center;
+            transition: .3s;
+        }
+
+        .learning-card:hover {
+            transform: translateY(-4px);
+            background: white;
+        }
+
+        .learning-icon {
+            font-size: 22px;
+            margin-bottom: 7px;
+        }
+
+        .learning-card h4 {
+            font-size: 11px;
+            color: var(--blue-dark);
+            margin-bottom: 5px;
+        }
+
+        .learning-card p {
+            font-size: 9px;
+            line-height: 1.6;
+            color: #6b8c9c;
+        }
+
+        .learning-note {
+            margin-top: 15px;
+            padding: 13px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, .6);
+            color: #53798a;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        .gallery-panel {
+            grid-area: gallery;
+            background: white;
+            padding: 22px;
+            border-radius: 22px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+        }
+
+        .gallery-panel .panel-heading h3 {
+            color: var(--green);
+        }
+
+        .gallery-panel .panel-heading span {
+            color: var(--muted);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 13px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            padding: 0;
+            border: 1px solid #dce8df;
+            border-radius: 15px;
+            background: #f5f5ef;
+            cursor: pointer;
+            text-align: left;
+            transform: translateY(0);
+            transition: transform .4s ease, box-shadow .4s ease, border-color .4s ease;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 155px;
+            display: block;
+            object-fit: cover;
+            transition: transform .7s ease, filter .5s ease;
+        }
+
+        .gallery-item::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+            background: linear-gradient(115deg,
+                    transparent 15%,
+                    rgba(255, 255, 255, .05) 30%,
+                    rgba(255, 255, 255, .75) 50%,
+                    rgba(255, 255, 255, .10) 65%,
+                    transparent 85%);
+            transform: translateX(-150%) skewX(-20deg);
+            animation: galleryShine 5.5s ease-in-out infinite;
+        }
+
+        .gallery-item:nth-child(2)::before {
+            animation-delay: 1.2s;
+        }
+
+        .gallery-item:nth-child(3)::before {
+            animation-delay: 2.4s;
+        }
+
+        .gallery-item:nth-child(4)::before {
+            animation-delay: 3.6s;
+        }
+
+        @keyframes galleryShine {
+
+            0%,
+            15% {
+                transform: translateX(-150%) skewX(-20deg);
+            }
+
+            65%,
+            100% {
+                transform: translateX(250%) skewX(-20deg);
+            }
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: #b8e6c7;
+            box-shadow:
+                0 0 8px rgba(105, 255, 160, .35),
+                0 0 18px rgba(105, 255, 160, .25),
+                0 10px 25px rgba(46, 125, 78, .2);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.12);
+            filter: brightness(1.12) saturate(1.2);
+        }
+
+        .gallery-item::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border: 2px solid transparent;
+            border-radius: 15px;
+            pointer-events: none;
+            transition: .4s;
+        }
+
+        .gallery-item:hover::after {
+            border-color: rgba(130, 255, 180, .7);
+            box-shadow: inset 0 0 15px rgba(130, 255, 180, .2);
+        }
+
+        .gallery-item span {
+            display: block;
+            position: relative;
+            z-index: 3;
+            background: white;
+            padding: 10px 12px;
+            font-size: 11px;
+            font-weight: 600;
+            color: #53665a;
+        }
+
+        .fact-box {
+            margin-top: 22px;
+            padding: 18px;
+            background: #f0f8ef;
+            border: 1px solid #d9ead7;
+            border-radius: 15px;
+        }
+
+        .fact-box h4 {
+            color: var(--green);
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .fact-box p {
+            color: #6c806e;
+            font-size: 12px;
+            line-height: 1.8;
+            transition: opacity .3s;
+        }
+
+        .fact-button {
+            margin-top: 12px;
+            border: none;
+            background: #d8ecd5;
+            color: var(--green);
+            padding: 9px 15px;
+            border-radius: 9px;
+            font-size: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .fact-button:hover {
+            background: var(--green);
+            color: white;
+        }
+
+        .footer {
+            background: #e7eee5;
+            padding: 22px 5%;
+            text-align: center;
+            color: #7b8c7d;
+            font-size: 11px;
+        }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+            background: rgba(15, 25, 18, .85);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-backdrop.active {
+            display: flex;
+        }
+
+        .modal-box {
+            position: relative;
+            width: 100%;
+            max-width: 1000px;
+            background: #101a14;
+            border-radius: 18px;
+            overflow: hidden;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 40px;
+            height: 40px;
+            background: white;
+            color: var(--dark);
+            border: none;
+            border-radius: 10px;
+            font-size: 23px;
+            cursor: pointer;
+            z-index: 5;
+        }
+
+        .modal-media {
+            width: 100%;
+            height: min(75vh, 650px);
+            display: block;
+            object-fit: contain;
+            border: none;
+            background: #101a14;
+        }
+
+        .modal-navigation {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: none;
+            background: white;
+            color: var(--dark);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .modal-prev {
+            left: 15px;
+        }
+
+        .modal-next {
+            right: 15px;
+        }
+
+        @media (max-width:1000px) {
+            .main-container {
+                grid-template-columns: 1fr 1fr;
+                gap: 15px;
+            }
+
+            .main-image {
+                height: 300px;
+            }
+
+            .material-panel {
+                padding: 22px;
+            }
+
+            .material-panel h2 {
+                font-size: 21px;
+            }
+
+            .video-thumbnail {
+                height: 220px;
+            }
+
+            .gallery-item img {
+                height: 125px;
+            }
+        }
+
+        @media (max-width:650px) {
+            .navbar {
+                min-height: 68px;
+                padding: 10px 4%;
+            }
+
+            .brand {
+                font-size: 19px;
+            }
+
+            .brand small {
+                font-size: 8px;
+                letter-spacing: 2px;
+            }
+
+            .back-btn {
+                padding: 9px 13px;
+                font-size: 11px;
+            }
+
+            .main-container {
+                width: 94%;
+                margin-top: 18px;
+                grid-template-columns: 1fr;
+                grid-template-areas:
+                    "image"
+                    "material"
+                    "video"
+                    "gallery";
+                gap: 14px;
+            }
+
+            .main-image {
+                height: 260px;
+            }
+
+            .material-panel {
+                padding: 22px;
+            }
+
+            .material-text {
+                max-height: 260px;
+                font-size: 12px;
+            }
+
+            .video-panel,
+            .gallery-panel {
+                padding: 17px;
+            }
+
+            .video-thumbnail {
+                height: 220px;
+            }
+
+            .learning-cards {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .learning-card {
+                min-height: 105px;
+            }
+
+            .gallery-item img {
+                height: 125px;
+            }
+
+            .plant-info-panel {
+                padding: 15px;
+            }
+
+            .plant-info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .plant-info-card {
+                display: flex;
+                align-items: center;
+                text-align: left;
+                gap: 12px;
+            }
+
+            .plant-icon {
+                margin: 0;
+                flex-shrink: 0;
+            }
+
+            .gallery-item:hover {
+                transform: translateY(-4px);
+            }
+        }
+
+        @media (max-width:390px) {
+            .learning-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .learning-card {
+                min-height: auto;
+                display: flex;
+                align-items: center;
+                text-align: left;
+                gap: 10px;
+                padding: 10px;
+            }
+
+            .learning-icon {
+                margin: 0;
+                flex-shrink: 0;
+            }
+
+            .gallery-grid {
+                gap: 9px;
+            }
+
+            .gallery-item img {
+                height: 105px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .main-image,
+            .image-shine,
+            .gallery-item::before {
+                animation: none !important;
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="brand">
+            JELAJAH RAWA
+            <small>MEDIA EDUKASI LINGKUNGAN</small>
+        </div>
+
+        <a href="{{ url_for('fauna_rawa') }}" class="back-btn">
+            Kembali
+        </a>
+    </header>
+
+    <main class="main-container">
+
+        <!-- GAMBAR UTAMA -->
+        <section class="image-panel">
+
+            <div class="image-wrapper">
+                <img src="/static/Image/ikan_papuyu1.jpg" alt="Ikan Papuyu" class="main-image">
+
+                <div class="image-shine"></div>
+            </div>
+
+            <div class="image-caption">
+                <strong>Gambar Ikan Papuyu</strong>
+                <span>Fauna khas kawasan rawa</span>
+            </div>
+
+            <!-- INFORMASI -->
+            <div class="plant-info-panel">
+
+                <div class="plant-info-title">
+                    <span class="plant-title-icon">🐟</span>
+                    <div>
+                        <h3>Kenali Ikan Papuyu Lebih Dekat</h3>
+                        <p>Jelajahi keunikan ikan air tawar</p>
+                    </div>
+                </div>
+
+                <div class="plant-info-grid">
+
+                    <div class="plant-info-card">
+                        <div class="plant-icon">🐟</div>
+                        <h4>Ciri Ikan Papuyu</h4>
+                        <p>Memiliki tubuh lonjong, pipih di bagian samping, serta warna cokelat kehitaman hingga
+                            kehijauan.</p>
+                    </div>
+
+                    <div class="plant-info-card">
+                        <div class="plant-icon">🌊</div>
+                        <h4>Habitat</h4>
+                        <p>Hidup di rawa, sungai kecil, danau, sawah, parit, serta kolam air tawar.</p>
+                    </div>
+
+                    <div class="plant-info-card">
+                        <div class="plant-icon">🦐</div>
+                        <h4>Makanan</h4>
+                        <p>Memakan serangga, larva, zooplankton, dan berbagai organisme kecil di perairan.</p>
+                    </div>
+
+                </div>
+
+                <div class="plant-quote">
+                    ✨ Kenali Ikan Papuyu, cintai rawa, dan jaga alam Kalimantan!
+                </div>
+            </div>
+        </section>
+
+        <!-- MATERI -->
+        <section class="material-panel">
+
+            <span class="material-label">MATERI EDUKASI</span>
+            <h2>Mengenal Ikan Papuyu</h2>
+
+            <div class="material-text" id="materialText">
+
+                <p>
+                    Ikan Papuyu atau ikan betok memiliki nama ilmiah
+                    <i>Anabas testudineus</i>. Ikan ini merupakan salah satu
+                    ikan air tawar yang banyak ditemukan di kawasan rawa
+                    Kalimantan Selatan dan memiliki nilai penting bagi
+                    masyarakat setempat.
+                </p>
+
+                <p>
+                    Ikan Papuyu mempunyai tubuh lonjong dan pipih pada
+                    bagian samping. Warna tubuhnya umumnya cokelat
+                    agak kehitaman hingga hijau kehijauan. Ikan ini
+                    memiliki sirip dan sisik yang membantu pergerakannya
+                    di dalam air.
+                </p>
+
+                <p>
+                    Habitat Ikan Papuyu meliputi rawa, sungai kecil,
+                    danau, sawah, parit, serta kolam yang mendapatkan
+                    pasokan air. Ikan ini mampu hidup pada kondisi
+                    perairan yang memiliki kadar oksigen rendah.
+                </p>
+
+                <p>
+                    Salah satu keunikan Ikan Papuyu adalah memiliki
+                    organ pernapasan tambahan yang disebut organ labirin.
+                    Organ tersebut membantu ikan mengambil oksigen
+                    langsung dari udara selain menggunakan insang.
+                    Kemampuan ini membuat Ikan Papuyu dapat bertahan
+                    pada lingkungan perairan yang kurang oksigen.
+                </p>
+
+                <p>
+                    Ikan Papuyu memakan berbagai organisme kecil
+                    seperti serangga, larva, zooplankton, dan hewan
+                    kecil lainnya. Makanan tersebut dapat ditemukan
+                    di lingkungan rawa dan perairan tawar.
+                </p>
+
+                <p>
+                    Ikan Papuyu juga memiliki nilai ekonomi yang tinggi
+                    di Kalimantan Selatan. Ikan ini banyak digemari
+                    masyarakat karena rasanya yang gurih dan menjadi
+                    salah satu makanan khas daerah.
+                </p>
+
+                <p>
+                    Kelestarian habitat rawa sangat penting bagi
+                    kehidupan Ikan Papuyu. Menjaga kebersihan air,
+                    mengurangi pencemaran, dan melindungi kawasan
+                    rawa dapat membantu mempertahankan keberadaan
+                    ikan ini di alam.
+                </p>
+
+            </div>
+
+            <button class="read-more" id="readMore">
+                Baca Selengkapnya
+            </button>
+
+            <!-- REFERENSI -->
+            <div class="reference-box">
+                <h3>Referensi Materi</h3>
+                <ol>
+                    <li>
+                        Keputusan Menteri Kelautan dan Perikanan tentang
+                        pelepasan ikan papuyu.
+                        <a href="https://peraturan.bpk.go.id/Download/152506/Kepmen%20KKP%20Nomor%2040%20Tahun%202014.pdf"
+                            target="_blank" rel="noopener">
+                            Kepmen KKP Nomor 40 Tahun 2014
+                        </a>
+                    </li>
+
+                    <li>
+                        Penelitian Ikan Papuyu di Kalimantan Selatan.
+                        <a href="https://digilib.ulm.ac.id/" target="_blank" rel="noopener">
+                            Digital Library ULM
+                        </a>
+                    </li>
+
+                    <li>
+                        Informasi dan penelitian budidaya Ikan Papuyu.
+                        <a href="https://aquana.ulm.ac.id/" target="_blank" rel="noopener">
+                            AQUANA ULM
+                        </a>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- VIDEO -->
+        <section class="video-panel">
+
+            <div class="panel-heading">
+                <h3>Video Edukasi</h3>
+                <span>PEMBELAJARAN</span>
+            </div>
+
+            <button class="video-thumbnail" id="openVideo">
+                <img src="/static/Image/thumbnail_ikan_papuyu.jpeg" alt="Thumbnail video Ikan Papuyu">
+
+                <div class="video-overlay">
+                    <span class="play-button">▶</span>
+                    <span class="video-title-overlay">Video Ikan Papuyu</span>
+                </div>
+            </button>
+
+            <p class="video-description">
+                Saksikan video edukasi mengenai Ikan Papuyu,
+                keunikan organ pernapasannya, habitatnya,
+                dan pentingnya menjaga kelestarian rawa.
+            </p>
+
+            <div class="learning-title">
+                ✦ Setelah menonton, kenali juga:
+            </div>
+
+            <div class="learning-cards">
+
+                <article class="learning-card">
+                    <div class="learning-icon">🐟</div>
+                    <div>
+                        <h4>Mengenal Ikan Papuyu</h4>
+                        <p>Ciri dan keunikan ikan papuyu.</p>
+                    </div>
+                </article>
+
+                <article class="learning-card">
+                    <div class="learning-icon">🌊</div>
+                    <div>
+                        <h4>Habitat Rawa</h4>
+                        <p>Mengenal tempat hidup ikan papuyu.</p>
+                    </div>
+                </article>
+
+                <article class="learning-card">
+                    <div class="learning-icon">🌱</div>
+                    <div>
+                        <h4>Pelestarian</h4>
+                        <p>Menjaga habitat dan ekosistem rawa.</p>
+                    </div>
+                </article>
+
+            </div>
+
+            <div class="learning-note">
+                <strong>Info pembelajaran:</strong>
+                Ikan Papuyu memiliki organ labirin yang membantu
+                mengambil oksigen langsung dari udara.
+                Kemampuan ini membuatnya mampu bertahan
+                di perairan yang memiliki kadar oksigen rendah.
+            </div>
+        </section>
+
+        <!-- GALERI FOTO -->
+        <section class="gallery-panel">
+
+            <div class="panel-heading">
+                <h3>Galeri Foto</h3>
+                <span>4 FOTO</span>
+            </div>
+
+            <div class="gallery-grid">
+
+                <button class="gallery-item" data-index="0">
+                    <img src="/static/Image/ikan_papuyu2.jpg" alt="Ikan Papuyu">
+                    <span>Gambar 1 - Ikan Papuyu</span>
+                </button>
+
+                <button class="gallery-item" data-index="1">
+                    <img src="/static/Image/ikan_papuyu1.jpg" alt="Ikan Papuyu di habitatnya">
+                    <span>Gambar 2 - Ikan Papuyu</span>
+                </button>
+
+                <button class="gallery-item" data-index="2">
+                    <img src="/static/Image/ikan_papuyu4.jpg" alt="Ikan Papuyu di rawa">
+                    <span>Gambar 3 - Ikan Papuyu</span>
+                </button>
+
+                <button class="gallery-item" data-index="3">
+                    <img src="/static/Image/ikan_papuyu3.jpg" alt="Ikan Papuyu">
+                    <span>Gambar 4 - Ikan Papuyu</span>
+                </button>
+
+            </div>
+
+            <!-- FAKTA MENARIK -->
+            <div class="fact-box">
+                <h4>🌟 Fakta Menarik Ikan Papuyu</h4>
+
+                <p id="factText">
+                    Ikan Papuyu memiliki organ labirin yang
+                    membantunya mengambil oksigen dari udara.
+                </p>
+
+                <button class="fact-button" id="nextFact">
+                    Fakta Lainnya →
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        © 2026 Jelajah Rawa | Media Edukasi Lingkungan
+    </footer>
+
+    <!-- MODAL FOTO -->
+    <div class="modal-backdrop" id="mediaModal">
+
+        <div class="modal-box">
+
+            <button class="modal-close" id="closeModal">×</button>
+
+            <button class="modal-navigation modal-prev" id="prevMedia">‹</button>
+
+            <img src="" alt="Media Ikan Papuyu" class="modal-media" id="modalImage">
+
+            <button class="modal-navigation modal-next" id="nextMedia">›</button>
+
+        </div>
+    </div>
+
+    <script>
+        // BACA SELENGKAPNYA
+        const materialText = document.getElementById("materialText");
+        const readMore = document.getElementById("readMore");
+
+        readMore.addEventListener("click", function () {
+            materialText.classList.toggle("expanded");
+
+            if (materialText.classList.contains("expanded")) {
+                readMore.textContent = "Tampilkan Lebih Sedikit";
+            } else {
+                readMore.textContent = "Baca Selengkapnya";
+            }
+        });
+
+        // GALERI FOTO
+        const galleryImages = [
+            "/static/Image/ikan_papuyu1.jpg",
+            "/static/Image/ikan_papuyu2.jpg",
+            "/static/Image/ikan_papuyu3.jpg",
+            "/static/Image/ikan_papuyu4.jpg"
+        ];
+
+        const galleryItems = document.querySelectorAll(".gallery-item");
+        const mediaModal = document.getElementById("mediaModal");
+        const modalImage = document.getElementById("modalImage");
+        const closeModal = document.getElementById("closeModal");
+        const prevMedia = document.getElementById("prevMedia");
+        const nextMedia = document.getElementById("nextMedia");
+
+        let currentIndex = 0;
+
+        function showImage(index) {
+            currentIndex = index;
+            modalImage.src = galleryImages[currentIndex];
+            mediaModal.classList.add("active");
+        }
+
+        galleryItems.forEach(function (item) {
+            item.addEventListener("click", function () {
+                const index = Number(item.dataset.index);
+                showImage(index);
+            });
+        });
+
+        prevMedia.addEventListener("click", function () {
+            currentIndex =
+                (currentIndex - 1 + galleryImages.length) %
+                galleryImages.length;
+
+            modalImage.src = galleryImages[currentIndex];
+        });
+
+        nextMedia.addEventListener("click", function () {
+            currentIndex =
+                (currentIndex + 1) % galleryImages.length;
+
+            modalImage.src = galleryImages[currentIndex];
+        });
+
+        closeModal.addEventListener("click", function () {
+            mediaModal.classList.remove("active");
+        });
+
+        mediaModal.addEventListener("click", function (event) {
+            if (event.target === mediaModal) {
+                mediaModal.classList.remove("active");
+            }
+        });
+
+        // VIDEO EDUKASI
+        const openVideo = document.getElementById("openVideo");
+
+        openVideo.addEventListener("click", function () {
+            window.open(
+                src = "https://www.youtube.com/embed/glkvqGqIBGc"
+            );
+        });
+
+        // FAKTA MENARIK
+        const facts = [
+            "Ikan Papuyu memiliki organ labirin untuk membantu mengambil oksigen langsung dari udara.",
+            "Nama ilmiah Ikan Papuyu adalah Anabas testudineus.",
+            "Ikan Papuyu dikenal juga dengan nama ikan betok.",
+            "Ikan Papuyu banyak ditemukan di rawa, sawah, sungai kecil, dan perairan tawar.",
+            "Ikan Papuyu mampu bertahan hidup di perairan dengan kadar oksigen rendah.",
+            "Ikan Papuyu merupakan salah satu ikan yang banyak digemari masyarakat Kalimantan Selatan."
+        ];
+
+        let factIndex = 0;
+        const factText = document.getElementById("factText");
+        const nextFact = document.getElementById("nextFact");
+
+        nextFact.addEventListener("click", function () {
+            factIndex = (factIndex + 1) % facts.length;
+
+            factText.style.opacity = 0;
+
+            setTimeout(function () {
+                factText.textContent = facts[factIndex];
+                factText.style.opacity = 1;
+            }, 200);
+        });
+    </script>
+
+</body>
+
+</html>

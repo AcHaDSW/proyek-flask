@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Burung Kingfisher - Jelajah Mangrove</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+         :root {
+            --cream: #f8f5ed;
+            --white: #fff;
+            --blue: #dff3fb;
+            --blue-dark: #176b91;
+            --yellow: #ffe39a;
+            --green: #327b5b;
+            --dark: #263b32;
+            --muted: #7a8b80;
+            --border: #e5e5dd;
+            --shadow: 0 8px 25px rgba(30, 45, 35, .08);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Poppins, sans-serif;
+            background: var(--cream);
+            color: var(--dark);
+        }
+        
+        .navbar {
+            min-height: 82px;
+            padding: 12px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .brand {
+            font-size: 25px;
+            font-weight: 800;
+            color: var(--blue-dark);
+            letter-spacing: -1px;
+        }
+        
+        .brand small {
+            display: block;
+            font-size: 10px;
+            letter-spacing: 3px;
+            color: var(--muted);
+        }
+        
+        .back-btn {
+            text-decoration: none;
+            background: var(--blue);
+            color: var(--blue-dark);
+            padding: 12px 22px;
+            border-radius: 14px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: .25s;
+        }
+        
+        .back-btn:hover {
+            background: var(--blue-dark);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .main-container {
+            width: 92%;
+            max-width: 1600px;
+            margin: 30px auto 38px;
+            display: grid;
+            grid-template-columns: 1.05fr 1fr;
+            grid-template-areas: "image material" "video gallery";
+            gap: 22px;
+            align-items: stretch;
+        }
+        
+        .image-panel,
+        .gallery-panel {
+            background: white;
+            padding: 14px;
+            border-radius: 22px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+        
+        .image-wrapper {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+        }
+        
+        .main-image {
+            width: 100%;
+            height: 390px;
+            object-fit: cover;
+            display: block;
+            border-radius: 15px;
+            animation: floatImage 5s ease-in-out infinite;
+            transition: .7s;
+        }
+        
+        @keyframes floatImage {
+            0%,
+            100% {
+                transform: scale(1) translateY(0);
+            }
+            50% {
+                transform: scale(1.015) translateY(-3px);
+            }
+        }
+        
+        .image-shine {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, .05) 35%, rgba(255, 255, 255, .55) 50%, rgba(255, 255, 255, .08) 65%, transparent 80%);
+            transform: translateX(-150%) skewX(-20deg);
+            animation: shine 6s ease-in-out infinite;
+        }
+        
+        @keyframes shine {
+            0%,
+            15% {
+                transform: translateX(-150%) skewX(-20deg);
+            }
+            65%,
+            100% {
+                transform: translateX(250%) skewX(-20deg);
+            }
+        }
+        
+        .image-wrapper:hover .main-image {
+            transform: scale(1.06);
+            filter: brightness(1.08) saturate(1.15);
+        }
+        
+        .image-caption {
+            padding: 16px 5px 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .image-caption strong {
+            color: var(--blue-dark);
+            font-size: 15px;
+        }
+        
+        .image-caption span {
+            color: var(--muted);
+            font-size: 11px;
+        }
+        
+        .plant-info-panel {
+            margin-top: 22px;
+            padding: 20px;
+            background: linear-gradient(145deg, #fff, #f0f8f0);
+            border: 1px solid #dce9dc;
+            border-radius: 18px;
+        }
+        
+        .plant-info-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+        
+        .plant-title-icon {
+            width: 45px;
+            height: 45px;
+            display: grid;
+            place-items: center;
+            background: #e1f2df;
+            border-radius: 14px;
+            font-size: 23px;
+        }
+        
+        .plant-info-title h3 {
+            font-size: 15px;
+            color: var(--green);
+        }
+        
+        .plant-info-title p {
+            font-size: 10px;
+            color: #82958a;
+            margin-top: 4px;
+        }
+        
+        .plant-info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+        
+        .plant-info-card {
+            background: white;
+            border: 1px solid #e3eee2;
+            padding: 14px 10px;
+            border-radius: 14px;
+            text-align: center;
+            transition: .3s;
+        }
+        
+        .plant-info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(50, 123, 91, .12);
+        }
+        
+        .plant-icon {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+        
+        .plant-info-card h4 {
+            font-size: 11px;
+            color: var(--green);
+            margin-bottom: 7px;
+        }
+        
+        .plant-info-card p {
+            font-size: 10px;
+            line-height: 1.7;
+            color: #75877a;
+        }
+        
+        .plant-quote {
+            margin-top: 15px;
+            background: #e5f3e5;
+            border-radius: 12px;
+            padding: 13px;
+            color: var(--green);
+            font-size: 11px;
+            line-height: 1.8;
+        }
+        
+        .material-panel {
+            grid-area: material;
+            background: #fffdf7;
+            padding: 30px;
+            border-radius: 22px;
+            border: 1px solid #eee5ce;
+            box-shadow: var(--shadow);
+        }
+        
+        .material-label {
+            display: inline-block;
+            background: var(--yellow);
+            color: #79530a;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 8px 15px;
+            border-radius: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .material-panel h2 {
+            font-size: 27px;
+            color: #51402a;
+            margin-bottom: 18px;
+        }
+        
+        .material-text {
+            font-size: 14px;
+            line-height: 1.9;
+            color: #75664f;
+            text-align: justify;
+            max-height: 275px;
+            overflow: hidden;
+            transition: max-height .4s;
+        }
+        
+        .material-text.expanded {
+            max-height: 3000px;
+        }
+        
+        .material-text p {
+            margin-bottom: 14px;
+        }
+        
+        .read-more {
+            margin-top: 18px;
+            border: none;
+            background: #f6d78b;
+            padding: 11px 20px;
+            border-radius: 10px;
+            color: #644500;
+            font-weight: 600;
+            font-size: 12px;
+            cursor: pointer;
+            transition: .2s;
+        }
+        
+        .read-more:hover {
+            background: #f2c85f;
+            transform: translateY(-2px);
+        }
+        
+        .reference-box {
+            margin-top: 20px;
+            padding: 15px;
+            background: #eef7f0;
+            border: 1px solid #d5e9d9;
+            border-radius: 14px;
+        }
+        
+        .reference-box h3 {
+            color: var(--green);
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        
+        .reference-box ol {
+            padding-left: 20px;
+        }
+        
+        .reference-box li {
+            margin-bottom: 9px;
+            font-size: 11px;
+            line-height: 1.7;
+            color: #5e7666;
+        }
+        
+        .reference-box a {
+            color: var(--blue-dark);
+            font-weight: 600;
+            text-decoration: none;
+        }
+        
+        .video-panel {
+            grid-area: video;
+            background: linear-gradient(145deg, #e4f6fc, #d6eef8);
+            border: 1px solid #c5e8f6;
+            border-radius: 22px;
+            padding: 22px;
+            box-shadow: var(--shadow);
+        }
+        
+        .panel-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        
+        .panel-heading h3 {
+            font-size: 20px;
+            color: var(--blue-dark);
+        }
+        
+        .panel-heading span {
+            font-size: 11px;
+            color: #56869c;
+        }
+        
+        .video-thumbnail {
+            position: relative;
+            width: 100%;
+            height: 270px;
+            overflow: hidden;
+            border: none;
+            padding: 0;
+            border-radius: 16px;
+            cursor: pointer;
+            background: #b7dce9;
+        }
+        
+        .video-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: .6s;
+        }
+        
+        .video-thumbnail:hover img {
+            transform: scale(1.06);
+        }
+        
+        .video-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, .55));
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            color: white;
+        }
+        
+        .play-button {
+            width: 65px;
+            height: 65px;
+            display: grid;
+            place-items: center;
+            background: white;
+            color: var(--blue-dark);
+            border-radius: 50%;
+            font-size: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, .2);
+            transition: .3s;
+        }
+        
+        .video-thumbnail:hover .play-button {
+            transform: scale(1.12);
+        }
+        
+        .video-title-overlay {
+            font-size: 15px;
+            font-weight: 700;
+        }
+        
+        .video-description {
+            font-size: 12px;
+            color: #50798b;
+            line-height: 1.8;
+            margin-top: 15px;
+        }
+        
+        .learning-title {
+            margin-top: 20px;
+            margin-bottom: 12px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--blue-dark);
+        }
+        
+        .learning-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+        
+        .learning-card {
+            background: rgba(255, 255, 255, .7);
+            border: 1px solid #c9e8f4;
+            padding: 12px;
+            border-radius: 13px;
+            text-align: center;
+            transition: .3s;
+        }
+        
+        .learning-card:hover {
+            transform: translateY(-4px);
+            background: white;
+        }
+        
+        .learning-icon {
+            font-size: 22px;
+            margin-bottom: 7px;
+        }
+        
+        .learning-card h4 {
+            font-size: 11px;
+            color: var(--blue-dark);
+            margin-bottom: 5px;
+        }
+        
+        .learning-card p {
+            font-size: 9px;
+            line-height: 1.6;
+            color: #6b8c9c;
+        }
+        
+        .learning-note {
+            margin-top: 15px;
+            padding: 13px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, .6);
+            color: #53798a;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+        
+        .gallery-panel {
+            grid-area: gallery;
+            padding: 22px;
+        }
+        
+        .gallery-panel .panel-heading h3 {
+            color: var(--green);
+        }
+        
+        .gallery-panel .panel-heading span {
+            color: var(--muted);
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 13px;
+        }
+        
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            padding: 0;
+            border: 1px solid #dce8df;
+            border-radius: 15px;
+            background: #f5f5ef;
+            cursor: pointer;
+            text-align: left;
+            transform: translateY(0);
+            transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 155px;
+            display: block;
+            object-fit: cover;
+            transition: transform 0.7s ease, filter 0.5s ease;
+        }
+        
+        .gallery-item::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+            background: linear-gradient( 115deg, transparent 15%, rgba(255, 255, 255, 0.05) 30%, rgba(255, 255, 255, 0.75) 50%, rgba(255, 255, 255, 0.1) 65%, transparent 85%);
+            transform: translateX(-150%) skewX(-20deg);
+            animation: galleryShine 5.5s ease-in-out infinite;
+        }
+        
+        .gallery-item:nth-child(2)::before {
+            animation-delay: 1.2s;
+        }
+        
+        .gallery-item:nth-child(3)::before {
+            animation-delay: 2.4s;
+        }
+        
+        .gallery-item:nth-child(4)::before {
+            animation-delay: 3.6s;
+        }
+        
+        @keyframes galleryShine {
+            0%,
+            15% {
+                transform: translateX(-150%) skewX(-20deg);
+            }
+            65%,
+            100% {
+                transform: translateX(250%) skewX(-20deg);
+            }
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: #b8e6c7;
+            box-shadow: 0 0 8px rgba(105, 255, 160, 0.35), 0 0 18px rgba(105, 255, 160, 0.25), 0 10px 25px rgba(46, 125, 78, 0.2);
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.12);
+            filter: brightness(1.12) saturate(1.2);
+        }
+        
+        .gallery-item::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border: 2px solid transparent;
+            border-radius: 15px;
+            pointer-events: none;
+            transition: 0.4s;
+        }
+        
+        .gallery-item:hover::after {
+            border-color: rgba(130, 255, 180, 0.7);
+            box-shadow: inset 0 0 15px rgba(130, 255, 180, 0.2);
+        }
+        
+        .gallery-item span {
+            display: block;
+            position: relative;
+            z-index: 3;
+            background: white;
+            padding: 10px 12px;
+            font-size: 11px;
+            font-weight: 600;
+            color: #53665a;
+        }
+        
+        .fact-box {
+            margin-top: 20px;
+            padding: 18px;
+            border-radius: 16px;
+            background: #edf7ed;
+            border: 1px solid #d7ead8;
+        }
+        
+        .fact-box h4 {
+            color: var(--green);
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+        
+        .fact-box p {
+            font-size: 12px;
+            line-height: 1.8;
+            color: #58735f;
+            min-height: 65px;
+        }
+        
+        .fact-button {
+            margin-top: 12px;
+            border: 0;
+            border-radius: 10px;
+            padding: 10px 17px;
+            background: var(--green);
+            color: white;
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .25s;
+        }
+        
+        .fact-button:hover {
+            background: #245d43;
+            transform: translateY(-2px);
+        }
+        
+        .footer {
+            padding: 25px;
+            text-align: center;
+            background: #e5f0e7;
+            color: #63806a;
+            font-size: 11px;
+        }
+        
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, .78);
+        }
+        
+        .modal-backdrop.active {
+            display: flex;
+        }
+        
+        .modal-box {
+            position: relative;
+            width: min(900px, 95vw);
+            max-height: 90vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-media {
+            width: 100%;
+            max-height: 85vh;
+            border: 0;
+            border-radius: 15px;
+            object-fit: contain;
+            background: #111;
+        }
+        
+        iframe.modal-media {
+            aspect-ratio: 16/9;
+            height: auto;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: -17px;
+            right: -17px;
+            z-index: 5;
+            width: 42px;
+            height: 42px;
+            border: 0;
+            border-radius: 50%;
+            background: white;
+            color: #333;
+            font-size: 26px;
+            cursor: pointer;
+        }
+        
+        .modal-navigation {
+            position: absolute;
+            z-index: 4;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 42px;
+            height: 42px;
+            border: 0;
+            border-radius: 50%;
+            background: white;
+            color: #333;
+            font-size: 28px;
+            cursor: pointer;
+        }
+        
+        .modal-prev {
+            left: 12px;
+        }
+        
+        .modal-next {
+            right: 12px;
+        }
+        
+        @media(max-width:900px) {
+            .main-container {
+                grid-template-columns: 1fr;
+                grid-template-areas: "image" "material" "video" "gallery";
+            }
+            .main-image {
+                height: 320px;
+            }
+        }
+        
+        @media(max-width:600px) {
+            .navbar {
+                padding: 12px 4%;
+            }
+            .brand {
+                font-size: 20px;
+            }
+            .back-btn {
+                padding: 10px 14px;
+                font-size: 11px;
+            }
+            .main-container {
+                width: 94%;
+                margin-top: 18px;
+            }
+            .material-panel {
+                padding: 20px;
+            }
+            .material-panel h2 {
+                font-size: 22px;
+            }
+            .plant-info-grid {
+                grid-template-columns: 1fr;
+            }
+            .learning-cards {
+                grid-template-columns: 1fr;
+            }
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            .video-thumbnail {
+                height: 210px;
+            }
+            .modal-close {
+                right: 0;
+                top: -50px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="brand">
+            JELAJAH MANGROVE
+            <small>INFORMASI & EDUKASI ALAM</small>
+        </div>
+
+        <a href="{{ url_for('fauna_mangrove') }}" class="back-btn">Kembali</a>
+    </nav>
+
+    <main class="main-container">
+
+        <!-- FOTO UTAMA -->
+        <section class="image-panel">
+            <div class="image-wrapper">
+                <img class="main-image" src="{{ url_for('static', filename='Image/burung_kingfisher.jpg') }}" alt="Burung Kingfisher">
+                <div class="image-shine"></div>
+            </div>
+
+            <div class="image-caption">
+                <strong>Burung Kingfisher (Alcedo atthis)</strong>
+                <span>Burung pemakan ikan dan hewan air kecil</span>
+            </div>
+
+            <div class="plant-info-panel">
+                <div class="plant-info-title">
+                    <div class="plant-title-icon">🐦</div>
+                    <div>
+                        <h3>Informasi Burung Kingfisher</h3>
+                        <p>Mengenal burung raja udang</p>
+                    </div>
+                </div>
+
+                <div class="plant-info-grid">
+                    <div class="plant-info-card">
+                        <div class="plant-icon">🌏</div>
+                        <h4>Asal</h4>
+                        <p>Tersebar luas di Eropa, Asia, dan Afrika bagian utara.</p>
+                    </div>
+
+                    <div class="plant-info-card">
+                        <div class="plant-icon">🌳</div>
+                        <h4>Habitat</h4>
+                        <p>Sungai, rawa, dan perairan dangkal yang memiliki banyak ikan.</p>
+                    </div>
+
+                    <div class="plant-info-card">
+                        <div class="plant-icon">🍃</div>
+                        <h4>Makanan</h4>
+                        <p>Ikan kecil, udang, serangga air, dan hewan kecil lainnya.</p>
+                    </div>
+                </div>
+
+                <div class="plant-quote">
+                    🌟 Burung kingfisher membantu menjaga keseimbangan ekosistem perairan. Mari lindungi habitatnya!
+                </div>
+            </div>
+        </section>
+
+        <!-- MATERI -->
+        <section class="material-panel">
+            <span class="material-label">MATERI EDUKASI</span>
+            <h2>Mengenal Burung Kingfisher</h2>
+
+            <div class="material-text" id="materialText">
+                <p>Burung kingfisher atau burung raja udang merupakan kelompok burung yang dikenal karena warna bulunya yang cerah dan kemampuannya menangkap mangsa di sekitar perairan. Salah satu jenis yang dikenal luas adalah <i>Alcedo atthis</i>.</p>
+
+                <p>Burung ini memiliki tubuh relatif kecil, kepala besar, paruh panjang dan kuat, serta kaki pendek. Warna bulunya umumnya memadukan biru atau hijau kebiruan pada bagian atas tubuh dengan warna jingga pada bagian bawah, meskipun warna dapat
+                    berbeda antarjenis.</p>
+
+                <p>Kingfisher sering ditemukan di sekitar sungai, danau, rawa, kanal, dan kawasan perairan lain yang menyediakan tempat bertengger serta sumber makanan. Burung ini biasanya memilih ranting atau tumbuhan di tepi air untuk mengamati mangsa.</p>
+
+                <p>Makanan utamanya adalah ikan kecil. Beberapa jenis kingfisher juga memakan udang, serangga air, katak kecil, dan hewan air lainnya. Saat berburu, burung ini dapat menyelam cepat ke dalam air untuk menangkap mangsanya dengan paruh.</p>
+
+                <p>Paruh panjang dan penglihatan yang baik membantu kingfisher menentukan posisi mangsa. Setelah menangkap mangsa, burung biasanya kembali ke tempat bertengger untuk menelan atau mengolah makanannya.
+                </p>
+
+                <p>Kingfisher memiliki peran dalam ekosistem perairan sebagai bagian dari rantai makanan. Kehadirannya dapat menjadi salah satu tanda bahwa lingkungan perairan di sekitarnya menyediakan sumber makanan dan tempat hidup yang sesuai.</p>
+
+                <p>Ancaman bagi burung kingfisher antara lain pencemaran air, kerusakan vegetasi di tepian sungai, berkurangnya sumber makanan, dan gangguan terhadap tempat bersarang. Kondisi perairan yang tercemar dapat memengaruhi ketersediaan mangsa.</p>
+
+                <p>Melindungi sungai, rawa, dan vegetasi di sekitar perairan merupakan salah satu cara menjaga habitat burung kingfisher. Kita dapat membantu dengan tidak membuang sampah ke sungai dan menjaga lingkungan tetap bersih.</p>
+
+                <p>Dengan mengenal burung kingfisher, kita dapat memahami hubungan antara satwa dan ekosistem perairan. Menjaga habitatnya berarti ikut melestarikan keanekaragaman hayati.</p>
+            </div>
+
+            <button class="read-more" id="readMore">Baca Selengkapnya</button>
+
+            <div class="reference-box">
+                <h3>Referensi Materi</h3>
+                <ol>
+                    <li>
+                        BirdLife International. Informasi spesies burung kingfisher.
+                        <a href="https://www.iucnredlist.org/" target="_blank" rel="noopener">
+                            IUCN Red List
+                        </a>
+                    </li>
+
+                    <li>
+                        Cornell Lab of Ornithology. Informasi burung dan perilakunya.
+                        <a href="https://www.allaboutbirds.org/" target="_blank" rel="noopener">
+                            Animal Diversity Web
+                        </a>
+                    </li>
+
+                    <li>
+                        WWF. Informasi konservasi burung dan habitat.
+                        <a href="https://www.worldwildlife.org/" target="_blank" rel="noopener">
+                            WWF
+                        </a>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- VIDEO -->
+        <section class="video-panel">
+            <div class="panel-heading">
+                <h3>Video Edukasi</h3>
+                <span>Kenali Burung Kingfisher</span>
+            </div>
+
+            <button class="video-thumbnail" id="openVideo" type="button">
+                <img src="{{ url_for('static', filename='Image/thumbnail_kingfisher.jpeg') }}"
+                    alt="Video edukasi Burung Kingfisher">
+                <div class="video-overlay">
+                    <span class="play-button">▶</span>
+                    <span class="video-title-overlay">Tonton Video Burung Kingfisher</span>
+                </div>
+            </button>
+
+            <p class="video-description">
+                Saksikan video edukasi untuk mengenal lebih dekat ciri-ciri, habitat, kebiasaan, dan kehidupan burung kingfisher di alam Kalimantan.
+            </p>
+
+            <h4 class="learning-title">Apa yang Akan Kamu Pelajari?</h4>
+
+            <div class="learning-cards">
+                <div class="learning-card">
+                    <div class="learning-icon">🐦</div>
+                    <h4>Ciri Fisik</h4>
+                    <p>Mengenal bentuk tubuh dan paruh khas burung kingfisher.</p>
+                </div>
+
+                <div class="learning-card">
+                    <div class="learning-icon">🌳</div>
+                    <h4>Habitat</h4>
+                    <p>Mengetahui tempat hidup burung kingfisher.</p>
+                </div>
+
+                <div class="learning-card">
+                    <div class="learning-icon">🌿</div>
+                    <h4>Pelestarian</h4>
+                    <p>Memahami pentingnya menjaga burung kingfisher.</p>
+                </div>
+            </div>
+
+            <div class="learning-note">
+                💡 Tahukah kamu? Burung Kingfisher merupakan burung yang memiliki kemampuan menyelam untuk menangkap mangsa di perairan.
+            </div>
+        </section>
+
+        <!-- GALERI -->
+        <section class="gallery-panel">
+            <div class="panel-heading">
+                <h3>Galeri Burung Kingfisher</h3>
+                <span>Kumpulan foto</span>
+            </div>
+
+            <div class="gallery-grid">
+
+                <!-- GAMBAR 1 BURUNG KINGFISHER -->
+                <button class="gallery-item" data-image="{{ url_for('static', filename='Image/kingfisher1.jpg') }}" type="button">
+                    <img src="{{ url_for('static', filename='Image/burung_kingfisher1.jpg') }}"
+                        alt="Gambar 1 Burung Kingfisher">
+                    <span>Gambar 1 - Burung Kingfisher</span>
+                </button>
+
+                <!-- GAMBAR 2 BURUNG KINGFISHER -->
+                <button class="gallery-item" data-image="{{ url_for('static', filename='Image/kingfisher2.jpg') }}" type="button">
+                    <img src="{{ url_for('static', filename='Image/burung_kingfisher2.jpg') }}"
+                        alt="Gambar 2 Burung Kingfisher">
+                    <span>Gambar 2 - Burung Kingfisher</span>
+                </button>
+
+                <!-- GAMBAR 3 BURUNG KINGFISHER -->
+                <button class="gallery-item" data-image="{{ url_for('static', filename='Image/kingfisher3.jpg') }}" type="button">
+                    <img src="{{ url_for('static', filename='Image/burung_kingfisher3.jpg') }}"
+                        alt="Gambar 3 Burung Kingfisher">
+                    <span>Gambar 3 - Burung Kingfisher</span>
+                </button>
+
+                <!-- GAMBAR 4 BURUNG KINGFISHER -->
+                <button class="gallery-item" data-image="{{ url_for('static', filename='Image/kingfisher4.jpg') }}" type="button">
+                    <img src="{{ url_for('static', filename='Image/burung_kingfisher4.jpg') }}"
+                        alt="Gambar 4 Burung Kingfisher">
+                    <span>Gambar 4 - Burung Kingfisher</span>
+                </button>
+
+            </div>
+
+            <!-- FAKTA UNIK -->
+            <div class="fact-box">
+                <h4>🌟 Fakta Unik Burung Kingfisher</h4>
+                <p id="factText">
+                    Kingfisher memiliki paruh panjang yang membantu menangkap ikan kecil di perairan.
+                </p>
+
+                <button class="fact-button" id="nextFact" type="button">
+                    Fakta Berikutnya
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        © 2026 Jelajah Mangrove — Media Edukasi Lingkungan
+    </footer>
+
+    <!-- MODAL GALERI -->
+    <div class="modal-backdrop" id="imageModal">
+        <div class="modal-box">
+            <button class="modal-close" id="closeImage" type="button">×</button>
+            <button class="modal-navigation modal-prev" id="prevImage" type="button">‹</button>
+            <img src="" alt="Foto Burung Kingfisher" class="modal-media" id="modalImage">
+            <button class="modal-navigation modal-next" id="nextImage" type="button">›</button>
+        </div>
+    </div>
+
+    <!-- MODAL VIDEO -->
+    <div class="modal-backdrop" id="videoModal">
+        <div class="modal-box">
+            <button class="modal-close" id="closeVideo" type="button">×</button>
+            <iframe id="videoFrame" class="modal-media" src="" title="Video edukasi Burung Kingfisher" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+
+    <script>
+        // BACA SELENGKAPNYA
+        const materialText = document.getElementById("materialText");
+        const readMore = document.getElementById("readMore");
+
+        readMore.addEventListener("click", function() {
+            materialText.classList.toggle("expanded");
+
+            if (materialText.classList.contains("expanded")) {
+                readMore.textContent = "Tampilkan Lebih Sedikit";
+            } else {
+                readMore.textContent = "Baca Selengkapnya";
+            }
+        });
+
+        // GALERI DAN MODAL FOTO
+        const galleryItems = document.querySelectorAll(".gallery-item");
+        const imageModal = document.getElementById("imageModal");
+        const modalImage = document.getElementById("modalImage");
+
+        let currentImage = 0;
+
+        const images = Array.from(galleryItems).map(item => item.dataset.image);
+
+        function showImage(index) {
+            currentImage = (index + images.length) % images.length;
+            modalImage.src = images[currentImage];
+            imageModal.classList.add("active");
+        }
+
+        galleryItems.forEach((item, index) => {
+            item.addEventListener("click", () => showImage(index));
+        });
+
+        document.getElementById("closeImage").addEventListener("click", () => {
+            imageModal.classList.remove("active");
+        });
+
+        document.getElementById("prevImage").addEventListener("click", () => {
+            showImage(currentImage - 1);
+        });
+
+        document.getElementById("nextImage").addEventListener("click", () => {
+            showImage(currentImage + 1);
+        });
+
+        imageModal.addEventListener("click", function(event) {
+            if (event.target === imageModal) {
+                imageModal.classList.remove("active");
+            }
+        });
+
+        // VIDEO YOUTUBE KINGFISHER
+        // ID video diambil dari link YouTube yang diberikan.
+        const videoId = "sbIsV_M-01w";
+
+        const videoModal = document.getElementById("videoModal");
+        const videoFrame = document.getElementById("videoFrame");
+        const openVideo = document.getElementById("openVideo");
+        const closeVideo = document.getElementById("closeVideo");
+
+        openVideo.addEventListener("click", function() {
+            videoFrame.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&playsinline=1`;
+            videoModal.classList.add("active");
+        });
+
+        function closeVideoModal() {
+            videoModal.classList.remove("active");
+            videoFrame.src = "";
+        }
+
+        closeVideo.addEventListener("click", closeVideoModal);
+
+        videoModal.addEventListener("click", function(event) {
+            if (event.target === videoModal) {
+                closeVideoModal();
+            }
+        });
+
+        // FAKTA UNIK
+        const facts = [
+            "Kingfisher dapat menyelam cepat untuk menangkap ikan kecil.",
+            "Paruh kingfisher yang panjang membantu menangkap mangsa di air.",
+            "Burung ini sering mengamati mangsa dari ranting di tepi perairan.",
+            "Warna bulu kingfisher dapat terlihat biru atau hijau kebiruan saat terkena cahaya.",
+            "Kingfisher juga dapat memakan udang, serangga air, dan hewan kecil lainnya."
+        ];
+
+        let factIndex = 0;
+
+        document.getElementById("nextFact").addEventListener("click", () => {
+            factIndex = (factIndex + 1) % facts.length;
+            document.getElementById("factText").textContent = facts[factIndex];
+        });
+
+        // TUTUP MODAL DENGAN TOMBOL ESC
+        document.addEventListener("keydown", function(event) {
+            if (event.key === "Escape") {
+                imageModal.classList.remove("active");
+                closeVideoModal();
+            }
+
+            if (event.key === "ArrowRight" && imageModal.classList.contains("active")) {
+                showImage(currentImage + 1);
+            }
+
+            if (event.key === "ArrowLeft" && imageModal.classList.contains("active")) {
+                showImage(currentImage - 1);
+            }
+        });
+    </script>
+
+</body>
+
+</html>
